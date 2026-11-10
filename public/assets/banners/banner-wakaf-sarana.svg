@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+    <rect width="1600" height="700" fill="#14381F" />
+    <g fill="none" stroke="#A5D27F" stroke-width="3" stroke-linejoin="round">
+        <path d="M1000 560H1400" />
+        <rect x="1040" y="400" width="200" height="160" />
+        <path d="M1065 400C1065 330 1215 330 1215 400" />
+        <line x1="1140" y1="296" x2="1140" y2="338" />
+        <rect x="1100" y="460" width="80" height="100" rx="40" />
+        <rect x="1270" y="440" width="120" height="120" />
+    </g>
+    <text x="200" y="250" font-family="sans-serif" font-size="28" font-weight="600" fill="#A5D27F">Wakaf Sarana · Badan Wakaf Al-Fikri</text>
+    <text x="200" y="340" font-family="sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">Bangun Ruang Kelas</text>
+    <text x="200" y="415" font-family="sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">&amp; Masjid Green School</text>
+    <text x="200" y="490" font-family="sans-serif" font-size="28" fill="#D5E3CF">Wakaf mulai Rp 50.000, pokok utuh untuk aset pendidikan.</text>
+</svg>

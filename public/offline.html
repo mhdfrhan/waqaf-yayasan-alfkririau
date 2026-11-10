@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#286119" />
+        <title>Koneksi Terputus - Badan Wakaf Al-Fikri</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                min-height: 100dvh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(
+                    160deg,
+                    #0b2416 0%,
+                    #10325e 58%,
+                    #091d12 100%
+                );
+                color: #ffffff;
+                font-family:
+                    ui-sans-serif,
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                padding: 24px;
+                text-align: center;
+            }
+            .card {
+                max-width: 440px;
+                width: 100%;
+                border-radius: 24px;
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                background: rgba(255, 255, 255, 0.08);
+                padding: 36px 28px;
+                backdrop-filter: blur(16px);
+            }
+            .salam {
+                font-size: 26px;
+                color: #a5d27f;
+                margin-bottom: 12px;
+            }
+            h1 {
+                font-size: 22px;
+                font-weight: 800;
+                line-height: 1.3;
+                margin-bottom: 10px;
+            }
+            p {
+                font-size: 14px;
+                line-height: 1.6;
+                color: #cbd5e1;
+                margin-bottom: 24px;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                height: 44px;
+                padding: 0 24px;
+                border-radius: 12px;
+                background: #4f9a2a;
+                color: #ffffff;
+                font-size: 14px;
+                font-weight: 700;
+                text-decoration: none;
+                border: none;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="card">
+            <p class="salam" dir="rtl" lang="ar">
+                السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+            </p>
+            <h1>Perangkat Anda Sedang Offline</h1>
+            <p>
+                Layanan Badan Wakaf Al-Fikri (Yayasan Wakaf Islam Al Fikri Riau)
+                memerlukan sambungan internet untuk memuat pembaruan program dan
+                memverifikasi transaksi pembayaran.
+            </p>
+            <button
+                type="button"
+                class="btn"
+                onclick="window.location.reload()"
+            >
+                Coba Muat Ulang
+            </button>
+        </main>
+    </body>
+</html>

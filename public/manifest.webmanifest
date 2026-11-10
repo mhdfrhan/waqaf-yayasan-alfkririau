@@ -1,0 +1,82 @@
+{
+    "id": "/",
+    "name": "Badan Wakaf Al-Fikri - Yayasan Wakaf Islam Al Fikri Riau",
+    "short_name": "Wakaf Al-Fikri",
+    "description": "Platform Wakaf & Infaq Pendidikan Islamic Green School Yayasan Wakaf Islam Al Fikri Riau.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#0B2216",
+    "theme_color": "#286119",
+    "lang": "id-ID",
+    "dir": "ltr",
+    "categories": ["finance", "education", "lifestyle"],
+    "icons": [
+        {
+            "src": "/assets/logo.webp",
+            "sizes": "96x96",
+            "type": "image/webp",
+            "purpose": "any"
+        },
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/pwa-icon-192.svg",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "/pwa-icon-512.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Katalog Program Wakaf",
+            "short_name": "Program",
+            "description": "Telusuri program wakaf dan infaq pendidikan Al-Fikri Riau",
+            "url": "/program",
+            "icons": [
+                {
+                    "src": "/pwa-icon-192.svg",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                }
+            ]
+        },
+        {
+            "name": "Tunaikan Wakaf & Infaq",
+            "short_name": "Tunaikan",
+            "description": "Formulir cepat wakaf dan infaq Midtrans QRIS / VA",
+            "url": "/program/pembangunan-masjid-green-school",
+            "icons": [
+                {
+                    "src": "/pwa-icon-192.svg",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                }
+            ]
+        },
+        {
+            "name": "Aktivitas & Sertifikat Saya",
+            "short_name": "Aktivitas",
+            "description": "Pantau riwayat donasi dan cetak Sertifikat Apresiasi Wakaf",
+            "url": "/aktivitas",
+            "icons": [
+                {
+                    "src": "/pwa-icon-192.svg",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                }
+            ]
+        }
+    ]
+}
