@@ -1,0 +1,96 @@
+# BAB I PENDAHULUAN
+
+## 1.1. Latar Belakang
+
+Pengelolaan dana sosial keagamaan seperti wakaf uang dan infaq memegang peranan nyata dalam mendukung penyediaan fasilitas pendidikan, rumah ibadah, serta program pemberdayaan masyarakat di Indonesia. Berdasarkan Undang-Undang Nomor 41 Tahun 2004 tentang Wakaf serta Peraturan Pemerintah Nomor 25 Tahun 2018, harta benda wakaf tidak lagi terbatas pada aset tidak bergerak seperti tanah dan bangunan, melainkan mencakup pula benda bergerak berupa uang yang dapat dihimpun dan dikelola oleh nazhir untuk kemaslahatan umat [1], [2]. Berbeda dengan donasi sosial biasa, pengelolaan wakaf uang menuntut ketertiban administrasi yang ketat, mulai dari kejelasan ikrar wakaf (*shighat*), pemisahan peruntukan program, hingga penerbitan bukti tertulis berupa sertifikat wakaf bagi donatur atau wakif [1], [2].
+
+Keberhasilan lembaga pengelola wakaf dalam menghimpun dana dari masyarakat sangat bergantung pada tingkat kepercayaan publik (*public trust*). Lubis dan Syam [3] menjelaskan bahwa penerapan prinsip transparansi dan akuntabilitas mengharuskan nazhir untuk membuka akses informasi mengenai perolehan serta penyaluran dana wakaf kepada masyarakat secara berkala. Sejalan dengan temuan tersebut, Arief dkk. [4] menekankan bahwa kemudahan akses layanan digital, keterlacakan riwayat transaksi secara langsung (*real-time*), serta keterbukaan laporan penyaluran dana (*disbursement*) menjadi faktor penentu bagi masyarakat saat memilih menyalurkan dana wakaf dan infaq melalui media daring.
+
+Yayasan Wakaf Islam Al-Fikri Riau merupakan lembaga penyelenggara pendidikan Islam Terpadu berkonsep *Islamic Green School* sekaligus pengelola dana wakaf dan infaq yang berdiri berdasarkan Akta Notaris Nomor 19 tanggal 18 Juni 2010 serta telah memperoleh pengesahan badan hukum melalui Surat Keputusan Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia Nomor AHU-6809.AH.01.04.TAHUN 2011 tanggal 19 Oktober 2011. Kantor sekretariat yayasan beralamat di Jalan Paus Nomor 74 A / Nomor 72 A, Kelurahan Tangkerang Barat, Kecamatan Marpoyan Damai, Kota Pekanbaru, sedangkan pusat gedung operasional sekolah (SD IT, SMP IT, dan SMA IT Al-Fikri) berlokasi di Jalan Kereta Api / Jalan Merak Nomor 1, Kelurahan Tangkerang Tengah, Kecamatan Marpoyan Damai, Kota Pekanbaru, Provinsi Riau. Dalam menjalankan amanah penghimpunan dana umat, yayasan memisahkan pengelolaan akad wakaf melalui Badan Wakaf Al-Fikri dan pengelolaan dana infaq serta zakat melalui Unit Pengumpul Zakat (UPZ) Al-Fikri. Sejumlah program utama yang dikelola meliputi pembangunan ruang kelas dan masjid kampus *Islamic Green School*, wakaf mushaf Al-Qur'an dan sarana halaqah tahfidz, wakaf peralatan laboratorium IPTEKS dan komputer, wakaf produktif gerai koperasi dan kantin sehat, beasiswa pendidikan siswa yatim dan dhuafa, serta infaq operasional pendidikan dan dakwah.
+
+Berdasarkan hasil observasi dan wawancara langsung dengan pengurus Yayasan Wakaf Islam Al-Fikri Riau, proses penyebaran informasi program wakaf serta penerimaan dana donasi selama ini masih dilakukan secara konvensional dan belum terintegrasi dalam satu sistem terpusat. Publikasi mengenai rincian program wakaf dan capaian dana umumnya disampaikan melalui spanduk, brosur cetak, serta pesan berantai di media sosial. Apabila calon wakif hendak menyalurkan wakaf atau infaq, mereka harus menyalin nomor rekening bank yayasan secara manual, melakukan transfer antarbank, kemudian mengirimkan foto bukti transfer melalui aplikasi pesan instan WhatsApp kepada pengurus untuk diperiksa satu per satu. Alur konfirmasi manual seperti ini membutuhkan waktu verifikasi yang cukup lama dan menyulitkan wakif yang bertransaksi di luar jam operasional pengurus, sebagaimana kendala serupa juga ditemukan dalam penelitian Putri dkk. [5] pada lembaga pengelola ZISWAF.
+
+Hambatan operasional juga dialami oleh bagian administrasi dan keuangan yayasan pada tahap pencatatan transaksi serta penyusunan laporan kepada publik. Pengurus masih merekapitulasi data donasi yang masuk dan mutasi pengeluaran penyaluran dana menggunakan aplikasi lembar sebar (*spreadsheet*) secara terpisah. Seiring bertambahnya jumlah transaksi wakaf per program dan infaq umum, pencatatan manual tersebut berisiko menimbulkan selisih perhitungan progres capaian dana, keterlambatan rekapitulasi laporan keuangan bulanan, serta potensi duplikasi pencatatan data donatur [6]. Di samping itu, yayasan belum memiliki media buku besar (*public ledger*) daring yang menampilkan mutasi dana masuk dan rincian penyaluran dana secara terbuka kepada masyarakat. Proses pembuatan sertifikat wakaf bagi donatur pun masih diketik secara manual satu per satu, sehingga penerbitannya kerap memakan waktu dan belum dilengkapi mekanisme verifikasi keaslian dokumen berbasis *Quick Response Code* (*QR Code*) [7], [8].
+
+Berbagai penelitian terdahulu membuktikan bahwa pembangunan sistem informasi berbasis *website* yang memadukan gerbang pembayaran (*payment gateway*) mampu mengatasi kendala pengelolaan donasi konvensional. Junaidi [9] serta Widyansyah dkk. [10] menunjukkan bahwa pengintegrasian *payment gateway* Midtrans pada portal donasi berbasis *Framework* Laravel memudahkan donatur dalam melakukan pembayaran melalui *Quick Response Code Indonesian Standard* (QRIS) maupun *Virtual Account* dengan pembaruan status pembayaran secara otomatis. Lebih lanjut, Anggara dkk. [11] mengimplementasikan mekanisme *webhook* tervalidasi untuk memperbarui capaian dana program secara langsung setelah transaksi berhasil dibayar. Pada aspek keamanan data keuangan, Kurniyah [12] serta Romadhan dan Mansur [13] menerapkan pengendalian hak akses berbasis peran (*Role-Based Access Control* / RBAC) pada aplikasi keuangan berbasis Laravel guna memisahkan wewenang akses antara pengguna umum dan administrator.
+
+Melihat kendala pencatatan dan pelaporan yang masih berjalan di Yayasan Wakaf Islam Al-Fikri Riau, diperlukan sebuah sistem informasi manajemen wakaf dan infaq berbasis *website*. Sistem ini dirancang untuk memfasilitasi transaksi pembayaran sekaligus menyediakan buku besar transparansi publik dua arah, klaim riwayat donasi tamu (*guest donation claim*), dan penerbitan sertifikat digital ber-*QR Code*. Pengembangannya menggunakan *Framework* Laravel 13 pada sisi server (*back-end*) yang dipadukan dengan React.js, Inertia.js, dan Tailwind CSS untuk membangun antarmuka pengguna (*front-end*) yang responsif [14], [15], [16], serta basis data relasional MySQL [17]. Tahapan pengerjaan perangkat lunak mengikuti alur *System Development Life Cycle* (SDLC), mulai dari analisis kebutuhan, perancangan model *Unified Modeling Language* (UML) dan struktur basis data, implementasi sistem, hingga pengujian menggunakan *Black-Box Testing* dan *User Acceptance Testing* (UAT) [18], [19].
+
+Keberadaan sistem informasi ini memudahkan masyarakat dan wakif untuk melihat persentase capaian tiap program wakaf, mencoba kalkulator simulasi wakaf, dan menyalurkan dana melalui kanal pembayaran otomatis Midtrans. Donatur juga dapat memeriksa rincian buku besar transparansi serta mengunduh sertifikat wakaf digital secara mandiri. Di sisi internal pengurus Yayasan Wakaf Islam Al-Fikri Riau, sistem ini membantu pengelolaan katalog program, pencatatan donasi *offline* (tunai maupun setoran langsung), pencatatan penyaluran dana (*disbursement*), hingga pengunduhan laporan keuangan dalam format CSV atau Excel. Berdasarkan latar belakang tersebut, penulis melaksanakan Kerja Praktek dan menyusun laporan dengan judul **“Rancang Bangun Sistem Informasi Manajemen Wakaf dan Infaq Berbasis Web (Studi Kasus: Yayasan Wakaf Islam Al-Fikri Riau)”**.
+
+---
+
+## 1.2. Identifikasi Masalah
+
+Berdasarkan uraian latar belakang masalah di atas, maka permasalahan yang dapat diidentifikasi pada Yayasan Wakaf Islam Al-Fikri Riau adalah sebagai berikut:
+
+1. Penyebaran informasi program wakaf dan infaq serta proses penyaluran donasi pada Yayasan Wakaf Islam Al-Fikri Riau masih mengharuskan konfirmasi bukti transfer secara manual melalui pesan WhatsApp, sehingga kurang praktis bagi wakif dan memperlambat proses verifikasi transaksi oleh pengurus.
+2. Pencatatan dana donasi yang masuk, perhitungan capaian target tiap program wakaf, serta rekapitulasi laporan keuangan masih dilakukan secara manual menggunakan *spreadsheet* terpisah, sehingga rentan mengalami kesalahan perhitungan dan keterlambatan penyusunan laporan.
+3. Belum tersedianya fitur buku besar transparansi publik (*public ledger*) yang menyajikan mutasi dana masuk dan penyaluran dana (*disbursement*) secara terbuka, serta proses pembuatan sertifikat wakaf masih dilakukan secara manual tanpa kode verifikasi keaslian berbasis *QR Code*.
+4. Belum adanya sistem informasi terpusat dengan pembagian hak akses pengguna (*Role-Based Access Control*) yang memisahkan ruang lingkup akses antara donatur (wakif) dalam melacak riwayat donasinya dan pengurus yayasan (administrator) dalam mengelola operasional wakaf.
+
+---
+
+## 1.3. Batasan Masalah
+
+Agar pembahasan dan pembangunan sistem dalam Kerja Praktek ini tetap terarah serta sesuai dengan kebutuhan, penulis menetapkan beberapa batasan masalah sebagai berikut:
+
+1. Sistem yang dibangun merupakan Sistem Informasi Manajemen Wakaf dan Infaq berbasis *website* yang difokuskan pada operasional penghimpunan, pencatatan penyaluran, dan pelaporan dana wakaf serta infaq di Yayasan Wakaf Islam Al-Fikri Riau.
+2. Transaksi donasi terbagi ke dalam dua skema utama, yaitu pembayaran daring otomatis menggunakan *payment gateway* Midtrans (kanal QRIS dan *Virtual Account* pada lingkungan *sandbox/demo*) serta pencatatan donasi *offline* (tunai atau setoran langsung ke yayasan) yang diinput dan dikelola statusnya oleh admin keuangan.
+3. Fitur transparansi dan bukti donasi dibatasi pada penyajian Buku Besar Transparansi Publik (rekapitulasi dana masuk terverifikasi dan penyaluran dana), fitur klaim donasi tamu (*guest donation claim*) berdasarkan pencocokan nomor telepon atau alamat surel, serta penerbitan sertifikat wakaf dan sertifikat apresiasi infaq digital berformat gambar (PNG) yang dilengkapi *QR Code* verifikasi.
+4. Pengaturan hak akses pengguna menerapkan metode *Role-Based Access Control* (RBAC) yang mencakup pengunjung publik/tamu serta lima peran pengguna terdaftar, yaitu *Super Admin*, *Admin Keuangan*, *Admin Konten*, *Auditor (Pengawas)*, dan *Wakif / Donatur*.
+5. Sistem dibangun menggunakan bahasa pemrograman PHP 8 dengan *Framework* Laravel 13, pustaka Inertia.js, React.js, Tailwind CSS, serta sistem manajemen basis data MySQL.
+6. Tahapan pengembangan sistem mengacu pada kerangka *System Development Life Cycle* (SDLC) mulai dari analisis kebutuhan, perancangan UML (*Use Case Diagram*, *Activity Diagram*, *Sequence Diagram*, dan *Class Diagram*), implementasi kode program, hingga pengujian sistem menggunakan metode *Black-Box Testing* dan *User Acceptance Testing* (UAT).
+
+---
+
+## 1.4. Rumusan Masalah
+
+Berdasarkan latar belakang dan identifikasi masalah yang telah diuraikan, maka rumusan masalah dalam Kerja Praktek ini adalah sebagai berikut:
+
+1. Bagaimana merancang dan membangun sistem informasi manajemen wakaf dan infaq berbasis *website* pada Yayasan Wakaf Islam Al-Fikri Riau yang mengintegrasikan katalog program dengan kanal pembayaran daring otomatis (*payment gateway* Midtrans) serta pencatatan donasi *offline* terstruktur?
+2. Bagaimana membangun modul pengelolaan transaksi donasi, pembaruan progres capaian dana program otomatis, serta fitur ekspor laporan keuangan guna menggantikan proses pencatatan manual pengurus yayasan?
+3. Bagaimana menerapkan fitur Buku Besar Transparansi Publik (*public ledger*) yang mencatat mutasi dana masuk dan penyaluran dana (*disbursement*), serta fitur penerbitan sertifikat wakaf dan infaq digital yang dilengkapi verifikasi keaslian berbasis *QR Code*?
+4. Bagaimana menerapkan manajemen hak akses pengguna (*Role-Based Access Control*) yang memisahkan fungsi dasbor wakif (termasuk klaim donasi tamu) dan dasbor administrator guna menjaga keamanan serta ketertiban pengelolaan data yayasan?
+
+---
+
+## 1.5. Manfaat Kerja Praktek
+
+Adapun manfaat yang diharapkan dari pelaksanaan Kerja Praktek ini adalah sebagai berikut:
+
+1. Bagi Mahasiswa
+   a. Menerapkan ilmu pengetahuan yang telah dipelajari selama perkuliahan di Program Studi Sistem Informasi Fakultas Ilmu Komputer Universitas Muhammadiyah Riau ke dalam penyelesaian masalah nyata di instansi, khususnya pada bidang analisis, perancangan, dan pemrograman sistem berbasis *website*.
+   b. Memperoleh pengalaman praktis dalam membangun aplikasi web modern menggunakan *Framework* Laravel 13, Inertia.js, React.js, dan Tailwind CSS yang terintegrasi dengan *payment gateway* Midtrans serta pengaturan hak akses *Role-Based Access Control* (RBAC).
+   c. Memenuhi salah satu persyaratan akademik untuk menyelesaikan mata kuliah Kerja Praktek (KP) pada Program Studi Sistem Informasi, Fakultas Ilmu Komputer, Universitas Muhammadiyah Riau.
+2. Bagi Yayasan Wakaf Islam Al-Fikri Riau
+   a. Memperluas jangkauan publikasi program wakaf dan infaq kepada masyarakat luas serta mempermudah wakif dalam menyalurkan donasi kapan saja tanpa harus melakukan konfirmasi bukti transfer secara manual melalui WhatsApp.
+   b. Membantu pengurus yayasan dalam mengelola data transaksi donasi, memperbarui progres capaian dana per program secara otomatis, mencatat penyaluran dana (*disbursement*), dan mengekspor laporan keuangan secara cepat serta akurat.
+   c. Meningkatkan kepercayaan masyarakat (*public trust*) terhadap yayasan melalui penyediaan Buku Besar Transparansi Publik yang dapat diakses secara terbuka serta layanan unduh sertifikat wakaf digital ber-*QR Code*.
+3. Bagi Universitas Muhammadiyah Riau
+   a. Menambah perbendaharaan literatur ilmiah dan referensi laporan Kerja Praktek di lingkungan Fakultas Ilmu Komputer Universitas Muhammadiyah Riau, khususnya terkait rancang bangun sistem informasi manajemen wakaf dan infaq berbasis *website*.
+   b. Memperkuat hubungan kerja sama kelembagaan antara Universitas Muhammadiyah Riau dengan Yayasan Wakaf Islam Al-Fikri Riau dalam penerapan teknologi informasi bagi kemaslahatan masyarakat.
+
+---
+
+## DAFTAR PUSTAKA
+
+* **[1]** R. P. Pramesti and A. G. Persada, “Perancangan Sistem Informasi Wakaf Uang Berbasis Website (Studi Kasus: Lembaga Wakaf Uang UNISIA),” *J. INSTEK (Informatika Sains dan Teknol.)*, vol. 7, no. 2, pp. 248–257, Oct. 2022, doi: 10.24252/instek.v7i2.31873.
+* **[2]** A. Yumarni, R. Awaludin, and S. H. Rangkuti, “Kepastian Hukum Ikrar Wakaf Uang Melalui Platform Digital dalam Perspektif Transparansi dan Akuntabilitas,” *Al’ Adl J. Huk.*, vol. 17, no. 2, pp. 178–196, Jul. 2025, doi: 10.31602/al-adl.v17i2.14482.
+* **[3]** Z. F. Lubis and S. Syam, “Pengaturan Transparansi dan Akuntabilitas Pengelolaan Wakaf Pada BWI Perspektif Maqashid Syari’ah (Studi BWI Provinsi Sumatera Utara),” *Rewang Rencang J. Huk. Lex Gen.*, vol. 6, no. 2, pp. 1–14, 2025, doi: 10.56370/jhlg.v6i2.845.
+* **[4]** H. Arief, A. Aziz, and A. Alim, “Strategi Badan Wakaf Indonesia dalam Meningkatkan Kepercayaan Generasi Z terhadap Wakaf Digital,” *Indones. J. Innov. Multidisipliner Res. (IJIM)*, vol. 4, no. 3, pp. 5323–5334, 2026, doi: 10.69693/ijim.v4i3.1853.
+* **[5]** D. C. Putri, T. Mary, and R. T. Untari, “Pengembangan Sistem Informasi ZISWAF Al-Falah Berbasis Website sebagai Media Informasi dalam Meningkatkan Jumlah Donatur di Yayasan Shine Al-Falah,” *J. Sci. Soc. Res. (JSSR)*, vol. 9, no. 2, pp. 1438–1444, Apr. 2026, doi: 10.54314/7m1pdp97.
+* **[6]** A. S. Langkerin, D. Arsa, and W. B. Alfajri, “Rancang Bangun Sistem Informasi Manajemen Donasi Berbasis Web pada Lembaga Amil Zakat Insan Madani Jambi dengan Metode Prototype,” *J. Penelit. Sist. Inf. (JPSI)*, vol. 4, no. 4, pp. 76–86, Nov. 2026, doi: 10.54066/jpsi.v4i4.4969.
+* **[7]** L. Halim, M. G. Suryanata, and U. F. S. S. Pane, “Aplikasi Verifikator E-Sertifikat Seminar Oleh HIMSI TGD Berbasis QR Code Menggunakan Algoritma RSA,” *J. Sist. Inf. TGD (JURSI TGD)*, vol. 5, no. 1, pp. 385–392, Jan. 2026, doi: 10.53513/jursi.v5i1.11903.
+* **[8]** R. F. Wulandari, M. N. Muzaki, and R. Indriati, “Implementasi Base64 dan Pepper pada Sistem Verifikasi Dokumen Berbasis QR Code,” *J. Penelit. Teknol. Inf. dan Sains (JPTIS)*, vol. 4, no. 2, pp. 193–206, Jun. 2026, doi: 10.54066/jptis.v4i2.4160.
+* **[9]** Junaidi, “Optimization of Donation Management at Daarul Multazam Islamic Boarding School Using a Laravel-Based Web Information System,” *Inf. Technol. Syst. (ITS)*, vol. 3, no. 1, pp. 1–13, 2025, doi: 10.58777/its.v3i1.540.
+* **[10]** A. P. Widyansyah, B. A. Nugroho, and A. Yusuf, “Implementasi Fungsi Payment gateway Midtrans pada Website Aplikasi Donasi QAILAZ,” *JUMISTIK J. Manaj. Inform. Sist. Inf. dan Teknol. Komput.*, vol. 3, no. 2, pp. 299–305, Dec. 2024, doi: 10.70247/jumistik.v3i2.107.
+* **[11]** F. Anggara, T. Baidawi, and S. Fauziah, “Pengembangan Platform Donasi Terintegrasi Payment Gateway dan Monitoring Milestone pada Masjid Adh-Dhiya,” *J. Sist. Inf. Bisnis (JUNSIBI)*, vol. 7, no. 2, pp. 117–126, Oct. 2026, doi: 10.55122/junsibi.v7i2.2264.
+* **[12]** M. Kurniyah, “Development Of A Web-Based School Financial Management Information System (Sipks) With Dynamic Role-Based Access Control Using Laravel Framework,” *J. Comput. Sci. Inf. Technol. Telecommun. Eng. (JCoSITTE)*, vol. 7, no. 2, pp. 1276–1284, Sep. 2026, doi: 10.30596/jcositte.v7i2.32435.
+* **[13]** H. Romadhan and Mansur, “Sistem Informasi Pembayaran Pendidikan berbasis Web menggunakan Keamanan Role-based Access Control,” *Sistemasi J. Sist. Inf.*, vol. 15, no. 2, pp. 614–627, 2026, doi: 10.32520/stmsi.v15i2.5920.
+* **[14]** A. Sadikin, A. Rahim, A. Siswanto, M. Wardani, and R. F. Adiputra, “Optimasi Kecepatan dan Responsivitas Aplikasi Presensi Perkuliahan Berbasis Web melalui Arsitektur Single Page Application,” *J. Ilm. MEDIA SISFO*, vol. 19, no. 2, pp. 262–269, Oct. 2025, doi: 10.33998/mediasisfo.2025.19.2.2539.
+* **[15]** S. N. Atifah, A. Primajaya, and D. Yusup, “Penerapan Single Page Application pada Pengembangan Aplikasi E-Learning Nusabot,” *J. Inf. dan Komput. (JIK)*, vol. 12, no. 1, pp. 69–77, 2024, doi: 10.35959/jik.v12i01.500.
+* **[16]** R. Al Benz and G. Testiana, “Penerapan Tailwind CSS Dalam Pengembangan User Interface Website Di Poltekpar Palembang,” *J. Artif. Intell. Digit. Bus. (RIGGS)*, vol. 4, no. 4, pp. 6635–6643, 2025, doi: 10.31004/riggs.v4i4.4431.
+* **[17]** U. K. Siregar, T. A. Sitakar, S. Haramain, Z. N. S. Lubis, U. Nadhirah, and Yahfizham, “Pengembangan database Management system menggunakan My SQL,” *SAINTEK J. Sains, Teknol. dan Komput.*, vol. 1, no. 1, pp. 8–12, Jan. 2024.
+* **[18]** S. C. Alfara, “Pengembangan dan Implementasi Sistem Informasi Manajemen Zakat Berbasis Web Menggunakan Metode Waterfall dan Blackbox Testing,” *J. Pendidik. dan Teknol. Indones. (JPTI)*, vol. 3, no. 9, pp. 391–412, Sep. 2023, doi: 10.52436/1.jpti.327.
+* **[19]** Aliyah, N. Hartono, and A. A. Muin, “Penggunaan User Acceptance Testing (UAT) Pada Pengujian Sistem Informasi Pengelolaan Keuangan Dan Inventaris Barang,” *Switch J. Sains dan Teknol. Inf.*, vol. 3, no. 2, pp. 42–58, Mar. 2025, doi: 10.62951/switch.v3i1.330.

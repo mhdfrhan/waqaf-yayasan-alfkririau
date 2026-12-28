@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Class Diagram Sistem Wakaf dan Infaq" id="diag_cls">
+    <mxGraphModel dx="1290" dy="970" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1290" pageHeight="970" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Row 1: ProgramCategory, Program, ProgramPackage, ProgramUpdate -->
+        <mxCell id="2" value="ProgramCategory" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="45" width="240" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="+id: bigint&#xa;+name: string&#xa;+slug: string&#xa;+akad_type: string&#xa;+is_active: boolean&#xa;────────────────────&#xa;+programs(): HasMany" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="2">
+          <mxGeometry y="28" width="240" height="127" as="geometry" />
+        </mxCell>
+
+        <mxCell id="4" value="Program" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="45" width="240" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="+id: bigint&#xa;+program_category_id: bigint&#xa;+title: string&#xa;+slug: string&#xa;+target_amount: bigint&#xa;+collected_amount: bigint&#xa;+donor_count: int&#xa;────────────────────&#xa;+packages(): HasMany&#xa;+donations(): HasMany" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="4">
+          <mxGeometry y="28" width="240" height="157" as="geometry" />
+        </mxCell>
+
+        <mxCell id="6" value="ProgramPackage" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="45" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="+id: bigint&#xa;+program_id: bigint&#xa;+label: string&#xa;+amount: bigint&#xa;+unit_label: string&#xa;────────────────────&#xa;+program(): BelongsTo" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="6">
+          <mxGeometry y="28" width="240" height="132" as="geometry" />
+        </mxCell>
+
+        <mxCell id="8" value="ProgramUpdate" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="970" y="45" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="+id: bigint&#xa;+program_id: bigint&#xa;+author_id: bigint&#xa;+title: string&#xa;+published_at: datetime&#xa;────────────────────&#xa;+program(): BelongsTo" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="8">
+          <mxGeometry y="28" width="240" height="132" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2: User, Donation, Disbursement, DisbursementProof -->
+        <mxCell id="10" value="User" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="285" width="240" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="+id: bigint&#xa;+name: string&#xa;+email: string&#xa;+phone: string&#xa;+role: UserRole&#xa;+is_active: boolean&#xa;────────────────────&#xa;+donations(): HasMany&#xa;+hasRole(roles): bool" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="10">
+          <mxGeometry y="28" width="240" height="147" as="geometry" />
+        </mxCell>
+
+        <mxCell id="12" value="Donation" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="285" width="240" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="+id: bigint&#xa;+invoice_code: string&#xa;+user_id: bigint&#xa;+program_id: bigint&#xa;+total_amount: bigint&#xa;+payment_channel: string&#xa;+status: string&#xa;+certificate_code: string&#xa;────────────────────&#xa;+program(): BelongsTo" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="12">
+          <mxGeometry y="28" width="240" height="162" as="geometry" />
+        </mxCell>
+
+        <mxCell id="14" value="Disbursement" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="285" width="240" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="+id: bigint&#xa;+reference_code: string&#xa;+program_id: bigint&#xa;+amount: bigint&#xa;+beneficiary_unit: string&#xa;+bast_number: string&#xa;+disbursed_at: date&#xa;────────────────────&#xa;+proofs(): HasMany" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="14">
+          <mxGeometry y="28" width="240" height="157" as="geometry" />
+        </mxCell>
+
+        <mxCell id="16" value="DisbursementProof" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="970" y="285" width="240" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="+id: bigint&#xa;+disbursement_id: bigint&#xa;+title: string&#xa;+file_url: string&#xa;+file_type: string&#xa;────────────────────&#xa;+disbursement(): BelongsTo" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="16">
+          <mxGeometry y="28" width="240" height="137" as="geometry" />
+        </mxCell>
+
+        <!-- Row 3: AuditLog, OfficialBankAccount, Banner, Faq -->
+        <mxCell id="18" value="AuditLog" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="+id: bigint&#xa;+user_id: bigint&#xa;+action: string&#xa;+entity_type: string&#xa;+ip_address: string&#xa;+created_at: timestamp&#xa;────────────────────&#xa;+user(): BelongsTo" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="18">
+          <mxGeometry y="28" width="240" height="142" as="geometry" />
+        </mxCell>
+
+        <mxCell id="20" value="OfficialBankAccount" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="540" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="+id: bigint&#xa;+bank_name: string&#xa;+bank_code: string&#xa;+account_number: string&#xa;+account_holder: string&#xa;+akad_type: string&#xa;────────────────────&#xa;+scopeActive(): Builder" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="20">
+          <mxGeometry y="28" width="240" height="142" as="geometry" />
+        </mxCell>
+
+        <mxCell id="22" value="Banner" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="540" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="+id: bigint&#xa;+title: string&#xa;+subtitle: string&#xa;+image_url: string&#xa;+cta_url: string&#xa;+is_active: boolean&#xa;────────────────────&#xa;+scopeActive(): Builder" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="22">
+          <mxGeometry y="28" width="240" height="142" as="geometry" />
+        </mxCell>
+
+        <mxCell id="24" value="Faq" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="970" y="540" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="+id: bigint&#xa;+category: string&#xa;+question: string&#xa;+answer: text&#xa;+sort_order: int&#xa;+is_active: boolean&#xa;────────────────────&#xa;+scopeActive(): Builder" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="24">
+          <mxGeometry y="28" width="240" height="142" as="geometry" />
+        </mxCell>
+
+        <!-- Row 4: ContactMessage, FoundationSetting -->
+        <mxCell id="26" value="ContactMessage" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="760" width="240" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="+id: bigint&#xa;+name: string&#xa;+email: string&#xa;+phone: string&#xa;+subject: string&#xa;+status: string&#xa;────────────────────&#xa;+markRead(): void" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="26">
+          <mxGeometry y="28" width="240" height="137" as="geometry" />
+        </mxCell>
+
+        <mxCell id="28" value="FoundationSetting" style="swimlane;fontStyle=1;align=center;startSize=28;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="760" width="240" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="+id: bigint&#xa;+key: string&#xa;+group: string&#xa;+value: text&#xa;+updated_at: timestamp&#xa;────────────────────&#xa;+getValue(key): mixed" style="text;strokeColor=none;fillColor=none;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;html=1;fontSize=10;" vertex="1" parent="28">
+          <mxGeometry y="28" width="240" height="137" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="30" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.45;" edge="1" parent="1" source="2" target="4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="31" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=1;exitY=0.45;entryX=0;entryY=0.5;" edge="1" parent="1" source="4" target="6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="32" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=0.75;exitY=0;entryX=0.5;entryY=0;labelX=810;labelY=20;" edge="1" parent="1" source="4" target="8">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="530" y="20"/><mxPoint x="1090" y="20"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="4" target="12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="35" value="0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.45;" edge="1" parent="1" source="10" target="12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="36" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="10" target="18"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="37" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=1;exitY=0.45;entryX=0;entryY=0.5;" edge="1" parent="1" source="14" target="16"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="34" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=1;fontSize=10;fontStyle=1;exitX=0.85;exitY=1;entryX=0.25;entryY=0;labelX=635;labelY=255;" edge="1" parent="1" source="4" target="14">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="554" y="255"/><mxPoint x="720" y="255"/></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

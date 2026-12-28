@@ -1,0 +1,160 @@
+<mxfile host="Electron" agent="draw.io" version="24.7.17">
+  <diagram name="08 Wireframe Beranda Kalkulator" id="page-1">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wf-frame" value="Wireframe Halaman Beranda Publik, Statistik Capaian &amp; Kalkulator Wakaf" style="swimlane;startSize=32;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="940" height="660" as="geometry" />
+        </mxCell>
+        <mxCell id="r-11" value="  [o] [o] [o]    https://alfikririau.or.id/" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="wf-frame">
+          <mxGeometry x="0" y="32" width="940" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="r-12" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="0" y="60" width="940" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t-13" value="[LOGO] YAYASAN WAKAF ISLAM AL-FIKRI RIAU" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="20" y="68" width="310" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t-14" value="Beranda  |  Program Wakaf  |  Kalkulator  |  Transparansi  |  Berita" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="340" y="68" width="430" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="r-15" value="Masuk / Donasi" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="790" y="68" width="130" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="r-16" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="20" y="118" width="540" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="r-17" value="LEMBAGA NAZHIR WAKAF RESMI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="36" y="132" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t-18" value="Abadikan Amal Jariyah Melalui&#xa;Wakaf &amp; Infaq Pendidikan Islam" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=15;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="36" y="160" width="370" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="t-19" value="Salurkan wakaf tunai, wakaf pembangunan&#xa;ruang kelas, dan infaq pendidikan secara&#xa;aman, transparan, dan tercatat resmi." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="36" y="210" width="370" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r-20" value="Salurkan Wakaf Sekarang" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="36" y="262" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="r-21" value="Lihat Buku Besar Publik" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="228" y="262" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="r-22" value="[ILUSTRASI /&#xa;FOTO GEDUNG&#xa;YAYASAN&#xa;AL-FIKRI]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;dashed=1;" vertex="1" parent="wf-frame">
+          <mxGeometry x="424" y="136" width="120" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="r-23" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="576" y="118" width="344" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="r-24" value="  KALKULATOR SIMULASI WAKAF &amp; INFAQ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="wf-frame">
+          <mxGeometry x="576" y="118" width="344" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t-25" value="Jenis Amal:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="592" y="156" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="r-26" value="[x] Wakaf Tunai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="592" y="176" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="r-27" value="[ ] Infaq Pendidikan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="752" y="176" width="152" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t-28" value="Nominal Rencana Wakaf / Penghasilan Bulanan (Rp):" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="592" y="208" width="312" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="r-29" value="Rp 1.000.000" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="wf-frame">
+          <mxGeometry x="592" y="228" width="312" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="r-30" value="Estimasi Manfaat Wakaf:&#xa;Setara 4 Paket Bahan Bangunan Kelas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="wf-frame">
+          <mxGeometry x="592" y="264" width="195" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r-31" value="Lanjut&#xa;Ikrar Wakaf -&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="795" y="264" width="109" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r-32" value="TOTAL DANA TERHIMPUN&#xa;Rp 485.750.000" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="20" y="342" width="218" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="r-33" value="DANA TERSALURKAN&#xa;Rp 362.500.000" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="252" y="342" width="218" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="r-34" value="PROGRAM AKTIF&#xa;8 Program Wakaf &amp; Infaq" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="484" y="342" width="218" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="r-35" value="TOTAL WAKIF / DONATUR&#xa;412 Transaksi Terverifikasi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="716" y="342" width="204" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="t-36" value="DAFTAR PROGRAM WAKAF &amp; INFAQ UNGGULAN" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="20" y="416" width="450" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="r-37" value="[ Cari program wakaf... ]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="wf-frame">
+          <mxGeometry x="590" y="414" width="190" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="r-38" value="Filter: Semua [v]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="790" y="414" width="130" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="r-39" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="20" y="448" width="288" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="r-40" value="[THUMBNAIL PROGRAM - WAKAF PEMBANGUNAN]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;dashed=1;" vertex="1" parent="wf-frame">
+          <mxGeometry x="30" y="456" width="268" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="t-41" value="Wakaf Ruang Kelas Baru SDIT Al-Fikri" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="30" y="514" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r-42" value="[||||||||||||||......] 72%" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="30" y="536" width="268" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t-43" value="Terkumpul: Rp 180.000.000 / Rp 250.000.000" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=9;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="30" y="558" width="268" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t-44" value="148 Wakif  |  Sisa 45 Hari" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=2;fontSize=9;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="30" y="576" width="268" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="r-45" value="Pilih &amp; Wakaf Sekarang" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="30" y="598" width="268" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-46" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="326" y="448" width="288" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="r-47" value="[THUMBNAIL PROGRAM - WAKAF SARANA IBADAH]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;dashed=1;" vertex="1" parent="wf-frame">
+          <mxGeometry x="336" y="456" width="268" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="t-48" value="Perluasan Mushalla &amp; Tempat Wudhu" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="336" y="514" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r-49" value="[||||||||||||||||....] 84%" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="336" y="536" width="268" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t-50" value="Terkumpul: Rp 84.000.000 / Rp 100.000.000" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=9;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="336" y="558" width="268" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t-51" value="112 Wakif  |  Sisa 20 Hari" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=2;fontSize=9;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="336" y="576" width="268" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="r-52" value="Pilih &amp; Wakaf Sekarang" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="336" y="598" width="268" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-53" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="632" y="448" width="288" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="r-54" value="[THUMBNAIL PROGRAM - INFAQ PENDIDIKAN]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;dashed=1;" vertex="1" parent="wf-frame">
+          <mxGeometry x="642" y="456" width="268" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="t-55" value="Beasiswa &amp; Al-Qur'an Santri Yatim Dhuafa" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="642" y="514" width="268" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r-56" value="[||||||||||..........] 55%" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="642" y="536" width="268" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t-57" value="Terkumpul: Rp 41.250.000 / Rp 75.000.000" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=9;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="642" y="558" width="268" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t-58" value="96 Donatur  |  Program Berkelanjutan" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=2;fontSize=9;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="642" y="576" width="268" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="r-59" value="Pilih &amp; Wakaf Sekarang" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="642" y="598" width="268" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

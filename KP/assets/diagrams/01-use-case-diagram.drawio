@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Use Case Diagram" id="diag_uc">
+    <mxGraphModel dx="1180" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Sistem Informasi Manajemen Wakaf dan Infaq Yayasan Wakaf Islam Al-Fikri Riau" style="swimlane;startSize=36;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=13;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="30" width="580" height="880" as="geometry" />
+        </mxCell>
+
+        <!-- Actors Left -->
+        <mxCell id="3" value="Pengunjung Publik (Tamu)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="130" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Wakif / Donatur" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="420" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Super Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="710" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Actors Right -->
+        <mxCell id="6" value="Admin Konten" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="160" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Admin Keuangan" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="450" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Auditor (Pengawas)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="730" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Use Cases inside System Boundary (parent="2") -->
+        <mxCell id="10" value="Menjelajahi Katalog Program &amp; Kalkulator Wakaf" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="55" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Melakukan Donasi Wakaf &amp; Infaq Daring (Midtrans QRIS/VA)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="122" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Memeriksa Status Donasi &amp; Unduh Sertifikat QR Code" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="189" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Melihat Buku Besar Transparansi Publik" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="256" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Masuk ke Sistem (Login) &amp; Kelola Profil Akun" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="323" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Mengakses Dasbor Wakif &amp; Klaim Riwayat Donasi Tamu" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="390" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Mengelola Program Wakaf/Infaq, Paket, &amp; Kabar Program" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="457" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Mengelola Konten Spanduk (Banner), FAQ, &amp; Pesan Kontak" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="524" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Mencatat Donasi Offline &amp; Mengelola Status Transaksi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="591" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Mengelola Penyaluran Dana (Disbursement) &amp; Bukti BAST" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="658" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Melihat Dasbor Analitik, Audit Log, &amp; Ekspor Laporan CSV/XLS" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="725" width="380" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Mengelola Pengguna (RBAC), Rekening Bank, &amp; Profil Yayasan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontStyle=0;" vertex="1" parent="2">
+          <mxGeometry x="100" y="792" width="380" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: Pengunjung Publik (id=3) -> 10, 11, 12, 13 -->
+        <mxCell id="30" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.35;entryX=0;entryY=0.5;" edge="1" parent="1" source="3" target="10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="31" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.45;entryX=0;entryY=0.5;" edge="1" parent="1" source="3" target="11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="32" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="3" target="12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="33" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" edge="1" parent="1" source="3" target="13"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Edges: Wakif / Donatur (id=4) -> 10, 11, 12, 13, 14, 15 -->
+        <mxCell id="34" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.25;entryX=0;entryY=0.65;" edge="1" parent="1" source="4" target="10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="35" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.35;entryX=0;entryY=0.65;" edge="1" parent="1" source="4" target="11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="36" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.45;entryX=0;entryY=0.65;" edge="1" parent="1" source="4" target="12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="37" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.50;entryX=0;entryY=0.65;" edge="1" parent="1" source="4" target="13"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="38" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="4" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="39" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" edge="1" parent="1" source="4" target="15"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Edges: Super Admin (id=5) -> 14, 16, 17, 18, 19, 20, 21 -->
+        <mxCell id="40" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.25;entryX=0;entryY=0.7;" edge="1" parent="1" source="5" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="41" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.35;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="16"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="42" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.42;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="17"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="43" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.50;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="18"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="44" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.58;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="19"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="45" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="20"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="46" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="21"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Edges: Admin Konten (id=6) -> 14, 16, 17 -->
+        <mxCell id="47" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.35;entryX=1;entryY=0.35;" edge="1" parent="1" source="6" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="48" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.50;entryX=1;entryY=0.5;" edge="1" parent="1" source="6" target="16"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="49" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.65;entryX=1;entryY=0.5;" edge="1" parent="1" source="6" target="17"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Edges: Admin Keuangan (id=7) -> 14, 18, 19, 20 -->
+        <mxCell id="50" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.30;entryX=1;entryY=0.5;" edge="1" parent="1" source="7" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="51" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.45;entryX=1;entryY=0.5;" edge="1" parent="1" source="7" target="18"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="52" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.55;entryX=1;entryY=0.5;" edge="1" parent="1" source="7" target="19"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="53" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.68;entryX=1;entryY=0.35;" edge="1" parent="1" source="7" target="20"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Edges: Auditor (id=8) -> 13, 14, 20 -->
+        <mxCell id="54" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.30;entryX=1;entryY=0.5;" edge="1" parent="1" source="8" target="13"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="55" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.45;entryX=1;entryY=0.68;" edge="1" parent="1" source="8" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="56" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=0;exitY=0.60;entryX=1;entryY=0.65;" edge="1" parent="1" source="8" target="20"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Sequence Diagram Transaksi Donasi dan Webhook Midtrans" id="diag_seq">
+    <mxGraphModel dx="1390" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1390" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Wakif / Donatur" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="35" y="35" width="150" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Halaman Donasi (React &amp; Inertia)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="215" y="35" width="150" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="DonationController &amp; WebhookController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="405" y="35" width="155" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="MidtransService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="605" y="35" width="150" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Server Payment Gateway Midtrans" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="805" y="35" width="150" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="WaqafLedgerService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="35" width="150" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Basis Data MySQL" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="35" width="150" height="710" as="geometry" />
+        </mxCell>
+
+        <mxCell id="9" value="1: Mengisi formulir ikrar donasi dan memilih kanal QRIS / VA" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="115" as="sourcePoint" /><mxPoint x="290" y="115" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="2: Mengirimkan permintaan pembuatan donasi (POST /donasi)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="162" as="sourcePoint" /><mxPoint x="482" y="162" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="3: Menyimpan data donasi awal berstatus pending (INV-WQF-...)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="482" y="210" as="sourcePoint" /><mxPoint x="1280" y="210" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="4: Meminta pembuatan transaksi pembayaran (charge)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="482" y="258" as="sourcePoint" /><mxPoint x="680" y="258" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="13" value="5: Mengirim payload transaksi ke Midtrans Core API" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="680" y="306" as="sourcePoint" /><mxPoint x="880" y="306" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="14" value="6: Mengembalikan kode QRIS / nomor Virtual Account" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontColor=#000000;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="880" y="354" as="sourcePoint" /><mxPoint x="482" y="354" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="7: Menampilkan halaman instruksi pembayaran (/donasi/{code})" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontColor=#000000;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="482" y="402" as="sourcePoint" /><mxPoint x="290" y="402" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="8: Melakukan pembayaran tagihan QRIS / Virtual Account" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="450" as="sourcePoint" /><mxPoint x="880" y="450" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="17" value="9: Mengirim Webhook notifikasi settlement &amp; signature SHA-512" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="880" y="498" as="sourcePoint" /><mxPoint x="482" y="498" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="18" value="10: Memvalidasi signature &amp; memanggil markDonationPaid()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="482" y="546" as="sourcePoint" /><mxPoint x="1080" y="546" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="11: Mengubah status paid, membuat certificate_code, &amp; update saldo program" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1080" y="594" as="sourcePoint" /><mxPoint x="1280" y="594" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="12: Mengembalikan status lunas, kuitansi, dan data sertifikat" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontColor=#000000;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1280" y="642" as="sourcePoint" /><mxPoint x="290" y="642" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="21" value="13: Menampilkan status lunas &amp; unduhan Sertifikat Wakaf ber-QR Code" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontColor=#000000;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="690" as="sourcePoint" /><mxPoint x="110" y="690" as="targetPoint" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

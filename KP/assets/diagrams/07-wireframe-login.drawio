@@ -1,0 +1,82 @@
+<mxfile host="Electron" agent="draw.io" version="24.7.17">
+  <diagram name="07 Wireframe Login" id="page-1">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="920" pageHeight="600" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wf-frame" value="Wireframe Halaman Login (Donatur / Wakif &amp; Admin Yayasan)" style="swimlane;startSize=32;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="840" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="r-11" value="  [o] [o] [o]    https://alfikririau.or.id/login" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="wf-frame">
+          <mxGeometry x="0" y="32" width="840" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="r-12" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="0" y="60" width="840" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="t-13" value="[LOGO] YAYASAN WAKAF ISLAM AL-FIKRI RIAU" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="20" y="66" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t-14" value="Beranda   Program Wakaf   Transparansi   Masuk" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="500" y="66" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-15" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="90" y="130" width="310" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="r-16" value="[LOGO]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="120" y="160" width="70" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="t-17" value="Portal Layanan Wakaf &amp;&#xa;Infaq Digital Terpadu" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=14;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="120" y="230" width="250" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="t-18" value="Pantau riwayat donasi, unduh sertifikat&#xa;wakaf digital ber-QR Code, dan lihat&#xa;laporan penyaluran dana secara transparan." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="120" y="285" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r-19" value="Keamanan Terverifikasi:&#xa;- Pembayaran Otomatis Midtrans&#xa;- Sertifikat Wakaf Ber-QR Code&#xa;- Buku Besar Transparansi Publik" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="wf-frame">
+          <mxGeometry x="120" y="375" width="250" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="r-20" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="400" y="130" width="350" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="t-21" value="MASUK KE AKUN ANDA" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=13;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="150" width="290" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t-22" value="Masukkan email dan kata sandi yang terdaftar" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="174" width="290" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t-23" value="Alamat Email *" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="204" width="290" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="r-24" value="nama@email.com" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="224" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t-25" value="Kata Sandi *" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="266" width="160" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t-26" value="Lupa kata sandi?" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="580" y="266" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="r-27" value="****************        [Lihat]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;fontFamily=Arial;align=left;verticalAlign=middle;spacingLeft=10;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="286" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="r-28" value="v" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=9;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="328" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="t-29" value="Ingat sesi masuk saya" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="450" y="325" width="180" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="r-30" value="MASUK SEKARANG" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ebebeb;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="354" width="290" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="t-31" value="---------- atau masuk cepat dengan ----------" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=2;fontSize=9;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="396" width="290" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="r-32" value="[G]  Masuk / Daftar dengan Akun Google" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=10;fontFamily=Arial;align=center;verticalAlign=middle;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="418" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t-33" value="Belum punya akun wakif? Daftar Akun Baru" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=10;fontFamily=Arial;" vertex="1" parent="wf-frame">
+          <mxGeometry x="430" y="458" width="290" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Activity Diagram Transaksi Donasi Wakaf dan Infaq" id="diag_act">
+    <mxGraphModel dx="1140" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Wakif / Donatur" style="swimlane;startSize=34;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;html=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="350" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Sistem Aplikasi" style="swimlane;startSize=34;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;html=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="30" width="380" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Payment Gateway Midtrans &amp; Basis Data" style="swimlane;startSize=34;fillColor=#f5f5f5;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="30" width="350" height="820" as="geometry" />
+        </mxCell>
+
+        <mxCell id="5" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontStyle=1;fontSize=11;" vertex="1" parent="2">
+          <mxGeometry x="135" y="52" width="80" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Membuka halaman katalog dan memilih program wakaf atau infaq" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="2">
+          <mxGeometry x="55" y="116" width="240" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Menampilkan detail program, progres capaian dana, dan paket kontribusi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="3">
+          <mxGeometry x="60" y="116" width="260" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Mengisi nominal donasi, identitas wakif, doa, serta memilih kanal QRIS atau Virtual Account" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="2">
+          <mxGeometry x="55" y="216" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Memvalidasi masukan, menghitung total tagihan, dan menyimpan donasi berstatus pending" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="3">
+          <mxGeometry x="60" y="216" width="260" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Menerbitkan kode pembayaran QRIS atau nomor Virtual Account melalui Midtrans API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="4">
+          <mxGeometry x="45" y="216" width="260" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Melakukan pembayaran tagihan melalui aplikasi perbankan atau dompet digital" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="2">
+          <mxGeometry x="55" y="324" width="240" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Memproses pelunasan dan mengirimkan notifikasi HTTP POST Webhook ke server aplikasi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="4">
+          <mxGeometry x="45" y="324" width="260" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Signature &amp; Status Lunas?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=11;" vertex="1" parent="3">
+          <mxGeometry x="95" y="420" width="190" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Menampilkan status menunggu pembayaran atau kedaluwarsa pada halaman transaksi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="2">
+          <mxGeometry x="55" y="430" width="240" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Memperbarui status menjadi paid, menerbitkan kode sertifikat, dan menambah capaian program" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="4">
+          <mxGeometry x="45" y="430" width="260" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Mencatat mutasi dana masuk ke Buku Besar Transparansi Publik dan Basis Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="4">
+          <mxGeometry x="45" y="536" width="260" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Menyiapkan tampilan kuitansi dan Sertifikat Wakaf/Infaq Digital ber-QR Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="3">
+          <mxGeometry x="60" y="634" width="260" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Melihat status donasi lunas dan mengunduh Sertifikat Digital ber-QR Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;" vertex="1" parent="2">
+          <mxGeometry x="55" y="634" width="240" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Selesai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#ffffff;fontStyle=1;fontSize=11;" vertex="1" parent="2">
+          <mxGeometry x="135" y="736" width="80" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="5" target="6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="6" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="570" y="222"/><mxPoint x="205" y="222"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="8" target="9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="9" target="10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="10" target="11">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="935" y="328"/><mxPoint x="205" y="328"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="11" target="12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="12" target="13">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="935" y="428"/><mxPoint x="570" y="428"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="29" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;labelX=412;labelY=472;" edge="1" parent="1" source="13" target="14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="30" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;labelX=730;labelY=472;" edge="1" parent="1" source="13" target="15"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="15" target="16"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="16" target="17">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="935" y="691"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="17" target="18"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="18" target="19"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="14" target="19">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="55" y="487"/><mxPoint x="55" y="783"/></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

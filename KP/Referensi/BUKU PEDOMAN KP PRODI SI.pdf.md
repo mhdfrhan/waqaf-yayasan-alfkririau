@@ -1,10 +1,10 @@
-![](<BUKU-PEDOMAN-KP-PRODI%20SI_files/img0001.jpg>)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0001.png>)
 
-# BUKU PEDOMAN
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0002.png>)
 
-# PELAKSANAAN KERJA PRAKTEK
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0003.png>)
 
-# (KP)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0004.png>)
 
 ## PROGRAM STUDI
 
@@ -12,9 +12,19 @@
 
 ## FAKULTAS ILMU KOMPUTER
 
-## UNIVERSITAS MUHAMMADIYAH RIAU
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0005.png>)
 
-#### Kata Pengantar
+## BUKU UNIVERSITAS PEDOMAN MUHAMMADIYAH RIAU KERJA PRAKTEK
+
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0006.png>)
+
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0007.png>)
+
+# 2022
+
+### Sistem Informasi Universitas Muhammadiyah Riau
+
+##### Kata Pengantar
 
 *Bismillahirrohmanirrohim,*
 
@@ -24,15 +34,15 @@ Buku ini berisi aturan-aturan yang diberlakukan mulai dari persiapan, pengajuan,
 
 Selanjutnya, kami mengucapkan terima kasih dan penghargaan kepada semua pihak yang telah memberi masukan dan bantuan hingga diterbitkannya Buku Pedoman ini.
 
-Pekanbaru, Oktober 2019
+Pekanbaru, Oktober 2022
 
 Ketua Program Studi Sistem Informasi,
 
-**Doni Winarso, M.Kom**
+**Edo Arribe, S.Kom., MMSI**
 
-**NIK : 1012008033**
+**NIK : 1023098801**
 
-#### DAFTAR ISI
+##### DAFTAR ISI
 
 BAB 1 PENDAHULUAN ......................................................................................... 5
 
@@ -60,7 +70,7 @@ BAB 2 SISTEMATIKA PENULISAN ....................................................
 
 BAB 3 ATURAN PENULISAN ............................................................................. 17
 
-#### BAB 1 PENDAHULUAN
+##### BAB 1 PENDAHULUAN
 
 **Kerja Praktek (KP)** adalah salah satu **matakuliah wajib** sebagai salah satu syarat memperoleh derajat Sarjana Strata 1 (S1). KP dilaksanakan di sebuah institusi tertentu (berbadan **hukum)** dan memberikan solusi sesuai permasalahan di lapangan dan sejalan dengan bidang **informatika.**
 
@@ -216,7 +226,7 @@ b. Direktori/folder:
 
 **4**
 
-#### BAB 2 SISTEMATIKA PENULISAN
+##### BAB 2 SISTEMATIKA PENULISAN
 
 Laporan merupakan dokumentasi pelaksanaan KP. Sistematika laporan ini dibuat untuk bentuk KP pembangunan perangkat lunak. Laporan terdiri dari tiga bagian pokok, yaitu bagian pendahuluan, bagian tubuh atau isi laporan, dan bagian akhir.
 
@@ -342,7 +352,7 @@ Daftar pustaka memuat semua sumber kepustakaan yang digunakan dalam pelaksanaan 
 
 Memuat keterangan, tabel, gambar, dan hal-hal lain yang perlu dilampirkan untuk memperjelas uraian dalam laporan. Jika dibuat manual pemakaian atau petunjuk teknis perangkat lunak yang dihasilkan, dokumen tersebut jugadilampirkan.
 
-#### BAB 3 ATURAN PENULISAN
+##### BAB 3 ATURAN PENULISAN
 
 **A. Penulisan**
 
@@ -408,7 +418,7 @@ b. Nomor halaman Bagian Tubuh/Isi dan Bagian Akhir (kecuali lampiran) diletakkan
 
 Jumlah halaman minimal dalam laporan KP adalah **40 halaman** bagian Tubuh/Isi (di luar Bagian Pendahuluan dan Bagian Akhir).
 
-#### DAFTAR PUSTAKA
+##### DAFTAR PUSTAKA
 
 Turabian, Kate L. ***A Manual for Writers of Term Papers, Theses, and Dissertation,***
 
@@ -434,11 +444,11 @@ Surabaya: Jurusan Sistem Informasi ITS, 2010.
 
 **FORM-KP/F1**
 
-![](<BUKU-PEDOMAN-KP-PRODI%20SI_files/img0002.png>)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0008.png>)
 
-### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
+#### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
 
-#### FORM PENDAFTARANKERJA PRAKTEK (KP)
+##### FORM PENDAFTARANKERJA PRAKTEK (KP)
 
 NIM    : ....................................................................................................
 
@@ -450,7 +460,9 @@ NO. HP/TELP    : ...............................................................
 
 DOSEN PEMBIMBING : .................................................................................................... **DATA LOKASI TEMPAT KP**
 
-• NAMA INSTANSI : .................................................................................................... : .................................................................................................... ....................................................................................................
+• NAMA INSTANSI
+
+: .................................................................................................... : .................................................................................................... ....................................................................................................
 
 • ALAMAT
 
@@ -466,11 +478,11 @@ Staff TU FASILKOM,
 
 **FORM-KP/F2**
 
-![](<BUKU-PEDOMAN-KP-PRODI%20SI_files/img0003.png>)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0009.png>)
 
-### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
+#### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
 
-#### LEMBAR KONSULTASI KERJA PRAKTEK (KP)
+##### LEMBAR KONSULTASI KERJA PRAKTEK (KP)
 
 NIM/NAMA
 
@@ -509,11 +521,11 @@ Nilai Pembimbingan : ....... ( 0 – 100)    ( .................................
 
 **FORM-KP/F3**
 
-![](<BUKU-PEDOMAN-KP-PRODI%20SI_files/img0004.png>)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0010.png>)
 
-### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
+#### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
 
-#### LEMBAR PENILAIAN KERJA PRAKTEK PERUSAHAAN
+##### LEMBAR PENILAIAN KERJA PRAKTEK PERUSAHAAN
 
 NIM / NAMA
 
@@ -552,11 +564,11 @@ Dosen Pembimbing KP,    Pembimbing Lapangan,
 
 **FORM-KP/F4**
 
-![](<BUKU-PEDOMAN-KP-PRODI%20SI_files/img0005.png>)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0011.png>)
 
-### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
+#### UNIVERSITAS MUHAMMADIYAH RIAU FAKULTAS ILMU KOMPUTER
 
-#### FORM PENDAFTARAN UJIAN KERJA PRAKTEK
+##### FORM PENDAFTARAN UJIAN KERJA PRAKTEK
 
 ***(Diisi Oleh Mahasiswa)***\
 NIM / NAMA
@@ -593,29 +605,29 @@ Staff TU Fasilkom,
 
 **Lampiran 5. Contoh Halaman Cover Laporan KP**
 
-### LAPORAN KERJA PRAKTEK
+#### LAPORAN KERJA PRAKTEK
 
-### PENGEMBANGAN SISTEM INFORMASI BANK MINI PADA FAKULTAS EKONOMI UNIVERSITAS
+#### PENGEMBANGAN SISTEM INFORMASI BANK MINI PADA FAKULTAS EKONOMI UNIVERSITAS
 
-### MUHAMMADIYAH RIAU
+#### MUHAMMADIYAH RIAU
 
-![](<BUKU-PEDOMAN-KP-PRODI%20SI_files/img0006.jpg>)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0012.png>)
 
-### Disusun Oleh :
+#### Disusun Oleh :
 
-### Yazid Zubair 190402222
+#### Yazid Zubair 190402222
 
-#### PROGRAM STUDI SISTEM INFORMASI
+##### PROGRAM STUDI SISTEM INFORMASI
 
-#### FAKULTAS ILMU KOMPUTER UNIVERSITAS MUHAMMADIYAH RIAU
+##### FAKULTAS ILMU KOMPUTER UNIVERSITAS MUHAMMADIYAH RIAU
 
-#### PEKANBARU
+##### PEKANBARU
 
-#### 2010
+##### 2010
 
 **Lampiran 6. Contoh Halaman Pengesahan**
 
-#### HALAMAN PENGESAHAN
+##### HALAMAN PENGESAHAN
 
 LAPORAN KERJA PRAKTEK
 
@@ -630,7 +642,7 @@ Yazid Zubair\
 
 Telah disetujui dan disahkan oleh:
 
-![](<BUKU-PEDOMAN-KP-PRODI%20SI_files/img0007.jpg>)
+![](<BUKU%20PEDOMAN%20KP%20PRODI%20SI.pdf_files/img0013.png>)
 
 Dosen Pembimbing: Aryanto, S.E., M.IT.    ..............................
 
@@ -642,10 +654,8 @@ Pekanbaru, 10 Oktober 2019
 
 Mengetahui,
 
-Ketua ProgramStudi    Direktur PT. Asa Jaya,
+Asa Jaya,
 
 Sistem Informasi,
-
-Doni Winarso, M.Kom    Zihni Fazila, MM
 
 NIK : 1007038002
