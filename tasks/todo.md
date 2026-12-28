@@ -1,201 +1,139 @@
-# Daftar Tugas Implementasi Midtrans Snap & Webhook Callback (`tasks/todo.md`)
+# Daftar Tugas Perbaikan Sistem Pra-Produksi (Poin 1-5) (`tasks/todo.md`)
 
-## Task 1: Konfigurasi Kredensial Midtrans & Migrasi Skema Kolom Snap
+## Task 1: Penerbitan Nomor Sertifikat / Tanda Terima Otomatis Akad Infaq
 
-**Description:** Menambahkan konfigurasi environment Midtrans Sandbox ke `.env` dan `.env.example`, mendaftarkan konfigurasi `config/services.php`, serta membuat migrasi penambahan kolom `snap_token` dan `snap_redirect_url` pada tabel `donations`.
+**Description:** Memperbaiki logika penerbitan kode sertifikat di `WaqafLedgerService::updateDonationStatus()` agar donasi dengan akad `infaq` otomatis mendapatkan format nomor resmi `SAI/UPZ-AF/2026/{suffix}` saat status berubah menjadi `paid`, melengkapi format `SAW/BW-AF/2026/{suffix}` untuk akad `wakaf`.
 
 **Acceptance criteria:**
-
-- [x] File `.env` memuat variabel `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_IS_PRODUCTION=false`, `MIDTRANS_IS_3DS=false`, `MIDTRANS_IS_SANITIZED=true`, dan `MIDTRANS_SNAP_URL`.
-- [x] `config/services.php` menyediakan key `services.midtrans` dengan seluruh variabel terkait.
-- [x] Tabel `donations` memiliki kolom `snap_token` dan `snap_redirect_url` yang dapat bernilai null.
+- [x] Transisi status donasi infaq menjadi `paid` via `updateDonationStatus` menghasilkan `certificate_code` diawali `SAI/UPZ-AF/2026/`.
+- [x] Transisi status donasi wakaf tetap menghasilkan `certificate_code` diawali `SAW/BW-AF/2026/`.
+- [x] Pengujian Pest untuk mutasi status infaq dan wakaf terverifikasi lulus.
 
 **Verification:**
-
-- [ ] Tests pass: `php artisan migrate`
-- [ ] Build succeeds: `php artisan config:show services.midtrans`
-- [ ] Manual check: Kolom `snap_token` muncul di skema tabel `donations`.
+- [x] Tests pass: `php artisan test --compact --filter=BackendWaqafSecurityAndCrudTest`
 
 **Dependencies:** None
 
 **Files likely touched:**
-
-- `.env`
-- `.env.example`
-- `config/services.php`
-- `database/migrations/2026_11_08_000003_add_midtrans_fields_to_donations_table.php`
-- `app/Models/Donation.php`
-
-**Estimated scope:** Small (5 files)
-
----
-
-## Task 2: Service Backend Midtrans Snap API (`App\Services\MidtransService`)
-
-**Description:** Membangun service class `MidtransService` yang membungkus pemanggilan API resmi Midtrans Snap (`POST /snap/v1/transactions`) menggunakan `Illuminate\Support\Facades\Http`, menyusun payload transaksi dengan prioritas kanal QRIS (`qris`, `gopay`, `shopeepay`) dan Virtual Account (BSI, BCA, BRI, BNI, Mandiri), serta mengembalikan `token` dan `redirect_url`.
-
-**Acceptance criteria:**
-
-- [x] Method `createSnapTransaction(Donation $donation, Program $program): array` mengirimkan request berautentikasi Basic Auth Server Key.
-- [x] Payload transaksi mencakup `transaction_details`, `customer_details`, `item_details`, dan `enabled_payments` dengan QRIS di urutan utama.
-- [x] Penanganan fallback gracefully ketika server Midtrans timeout/error tanpa memutus alur donasi lokal.
-
-**Verification:**
-
-- [ ] Tests pass: `APP_ENV=testing php artisan test --compact --filter=MidtransServiceTest`
-- [ ] Manual check: Service mengembalikan token string valid saat diberikan payload donasi.
-
-**Dependencies:** Task 1
-
-**Files likely touched:**
-
-- `app/Services/MidtransService.php`
-- `tests/Unit/MidtransServiceTest.php`
+- `app/Services/WaqafLedgerService.php`
+- `tests/Feature/BackendWaqafSecurityAndCrudTest.php`
 
 **Estimated scope:** Small (2 files)
 
 ---
 
-## Task 3: Integrasi Alur Checkout Backend (`DonationController`) & DTO Presenter
+## Task 2: Proteksi & Verifikasi Klaim Invoice Guest di Dashboard Donatur
 
-**Description:** Menghubungkan `MidtransService` ke dalam `DonationController::store`, menyimpan `snap_token` dan `snap_redirect_url` ke database saat donasi dibuat, memperbarui `WaqafPresenter` untuk menyertakan field tersebut pada response JSON dan prop Inertia, serta memperbarui tipe TypeScript `PublicDonationReceipt`.
+**Description:** Mengamankan endpoint `POST /dashboard/link-donation` di `DonorDashboardController` agar mencocokkan nomor WhatsApp invoice (`normalized_phone`) dengan nomor telepon profil donatur yang login atau nomor verifikasi yang dikirimkan. Sekaligus memperbaiki bug double-toast di `resources/js/pages/dashboard.tsx` saat request mengembalikan status 422.
 
 **Acceptance criteria:**
-
-- [x] Endpoint `POST /donasi` menghasilkan response receipt yang menyertakan `snapToken` dan `snapRedirectUrl`.
-- [x] Model `Donation` menyimpan `snap_token` hasil response Midtrans.
-- [x] Tipe TypeScript di `resources/js/types/waqaf.ts` memiliki field opsional `snapToken?: string;` dan `snapRedirectUrl?: string;`.
+- [x] Donatur dapat menautkan invoice jika nomor WhatsApp invoice cocok dengan nomor WhatsApp profil akunnya atau email terdaftar.
+- [x] Donatur dapat menyertakan nomor verifikasi WhatsApp pada request jika profil akun belum memiliki nomor WhatsApp.
+- [x] Penautan ditolak dengan HTTP 422 jika nomor WhatsApp tidak cocok dengan nomor donasi pada invoice.
+- [x] Penanganan error di `resources/js/pages/dashboard.tsx` menghentikan proses (`return`) pada status 422/403 tanpa memicu notifikasi sukses palsu.
 
 **Verification:**
+- [x] Tests pass: `php artisan test --compact --filter=BackendWaqafSecurityAndCrudTest`
+- [x] Manual check: Form klaim invoice di dashboard menolak invoice dengan nomor WhatsApp yang tidak cocok.
 
-- [ ] Tests pass: `npm run types:check && APP_ENV=testing php artisan test --compact --filter=DonationControllerTest`
-- [ ] Manual check: Response JSON dari endpoint `POST /donasi` memiliki atribut `snapToken`.
-
-**Dependencies:** Task 1, Task 2
+**Dependencies:** None
 
 **Files likely touched:**
-
-- `app/Http/Controllers/DonationController.php`
-- `app/Services/WaqafPresenter.php`
-- `resources/js/types/waqaf.ts`
+- `app/Http/Controllers/DonorDashboardController.php`
+- `resources/js/pages/dashboard.tsx`
+- `tests/Feature/BackendWaqafSecurityAndCrudTest.php`
 
 **Estimated scope:** Small (3 files)
 
 ---
 
-## Checkpoint: Foundation & Backend Services
+## Checkpoint: Backend Domain Logic
 
-- [x] Database migrated & configured
-- [x] Unit test MidtransService lulus
-- [x] Endpoint `POST /donasi` sukses menghasilkan snap_token
+- [x] Seluruh test backend pada `BackendWaqafSecurityAndCrudTest` lulus 100%.
 
 ---
 
-## Task 4: Integrasi Frontend Midtrans Snap Popup di React (`checkout.tsx` & `status.tsx`)
+## Task 3: Generator QR Code Offline/Lokal pada Render Canvas Sertifikat
 
-**Description:** Memuat script `snap.js` Midtrans Sandbox secara dinamis menggunakan client key, menampilkan popup Snap otomatis begitu donasi disubmit di halaman Checkout atau Modal, dan menyediakan tombol "Bayar Sekarang via Midtrans (QRIS / VA)" di halaman Status Donasi (`/donasi/{code}`) jika donatur menutup popup sebelum pembayaran selesai.
-
-**Acceptance criteria:**
-
-- [x] Script `https://app.sandbox.midtrans.com/snap/snap.js` termuat dengan atribut `data-client-key`.
-- [x] Setelah submit donasi, `window.snap.pay(token, ...)` terpanggil otomatis dan memunculkan pilihan QRIS dan VA di popup Midtrans.
-- [x] Halaman `/donasi/{code}` menampilkan tombol bayar ulang Midtrans untuk transaksi yang masih pending dan memiliki token.
-
-**Verification:**
-
-- [ ] Build succeeds: `npm run build && npm run check`
-- [ ] Manual check: Popup Snap Midtrans Sandbox terbuka di browser dan menampilkan opsi QRIS.
-
-**Dependencies:** Task 3
-
-**Files likely touched:**
-
-- `resources/js/pages/public/donation/checkout.tsx`
-- `resources/js/pages/public/donation/status.tsx`
-- `resources/js/components/waqaf/donation-modal.tsx`
-
-**Estimated scope:** Medium (3 files)
-
----
-
-## Task 5: Webhook Callback Controller & Validasi Kriptografis SHA512
-
-**Description:** Membuat `App\Http\Controllers\Api\MidtransWebhookController`, mengecualikan rute `api/webhooks/midtrans` dari CSRF di `bootstrap/app.php`, memvalidasi tanda tangan SHA512 (`hash_equals`), dan mengeksekusi state machine transaksi di `WaqafLedgerService` secara atomik saat status `settlement`/`capture` diterima.
+**Description:** Menggantikan fetch eksternal `https://api.qrserver.com/...` pada `resources/js/lib/certificate-renderer.ts` dengan pembuatan QR Code client-side offline menggunakan library `qrcode`.
 
 **Acceptance criteria:**
-
-- [x] Request webhook tanpa signature valid atau dengan signature palsu ditolak dengan HTTP 403.
-- [x] Notifikasi status `settlement` otomatis mengubah donasi menjadi `paid`, menerbitkan sertifikat wakaf, dan menambah saldo program serta buku besar yayasan.
-- [x] Notifikasi status `expire` mengubah donasi menjadi `expired`.
-- [x] Idempoten: Webhook yang terkirim berulang kali untuk transaksi yang sudah `paid` tidak melipatgandakan saldo buku besar.
+- [x] Sertifikat Apresiasi Wakaf/Infaq memuat QR Code verifikasi resmi tanpa melakukan panggilan jaringan eksternal ke `api.qrserver.com`.
+- [x] Proses unduh Sertifikat PNG HD (2400 x 1700 px) tetap berjalan seketika saat browser dalam mode offline.
+- [x] Type check TypeScript lulus tanpa warning (`npm run types:check`).
 
 **Verification:**
+- [x] Tests pass: `npm run types:check`
+- [x] Manual check: Unduh sertifikat menghasilkan gambar PNG yang memuat kotak QR Code tajam dan utuh.
 
-- [ ] Tests pass: `APP_ENV=testing php artisan test --compact --filter=MidtransWebhookTest`
-- [ ] Build succeeds: `php vendor/bin/pint --format agent`
-
-**Dependencies:** Task 1, Task 2, Task 3
-
-**Files likely touched:**
-
-- `app/Http/Controllers/Api/MidtransWebhookController.php`
-- `app/Services/MidtransService.php`
-- `app/Services/WaqafLedgerService.php`
-- `routes/api.php` atau `routes/web.php`
-- `bootstrap/app.php`
-
-**Estimated scope:** Medium (5 files)
-
----
-
-## Task 6: Pengujian Otomatis Pest & Validasi Keamanan Komprehensif
-
-**Description:** Menulis suite pengujian Pest (`MidtransPaymentAndWebhookTest`) yang menguji seluruh alur integrasi: mocking response Midtrans Snap, pengujian webhook settlement dengan valid signature SHA512, pengujian penolakan signature invalid, dan verifikasi mutasi atomik buku besar.
-
-**Acceptance criteria:**
-
-- [x] Seluruh skenario pengujian webhook Midtrans (settlement, capture, pending, expire, invalid signature) tercover.
-- [x] Test suite pest berjalan 100% hijau tanpa regresi pada test yang sudah ada.
-
-**Verification:**
-
-- [ ] Tests pass: `APP_ENV=testing php artisan test --compact`
-
-**Dependencies:** Task 4, Task 5
+**Dependencies:** None
 
 **Files likely touched:**
-
-- `tests/Feature/MidtransPaymentAndWebhookTest.php`
-
-**Estimated scope:** Small (1-2 files)
-
----
-
-## Task 7: Dokumentasi & Panduan Pengujian Live dengan Tunneling ngrok
-
-**Description:** Menyusun panduan praktis untuk user cara menjalankan ngrok tunnel (`ngrok http 8000` atau `ngrok http waqaf-yayasan-alfikririau.test:80`), mendaftarkan URL callback ke Midtrans Dashboard Sandbox (`Payment Notification URL`), dan melakukan uji bayar simulator QRIS Midtrans.
-
-**Acceptance criteria:**
-
-- [x] Panduan memuat URL endpoint notifikasi: `https://<subdomain-ngrok>.ngrok-free.app/api/webhooks/midtrans`.
-- [x] Panduan memuat tautan simulator resmi Midtrans untuk scan bayar QRIS Sandbox.
-
-**Verification:**
-
-- [ ] Manual check: Instruksi jelas, ringkas, dan langsung dapat dieksekusi.
-
-**Dependencies:** Task 5, Task 6
-
-**Files likely touched:**
-
-- `docs/midtrans-webhook-guide.md` (atau laporan ringkas di chat)
+- `resources/js/lib/certificate-renderer.ts`
 
 **Estimated scope:** Small (1 file)
 
 ---
 
-## Checkpoint: Complete
+## Task 4: Sentralisasi Admin API Client & Penanganan Error Responsif di Admin Panel
 
-- [ ] Seluruh 7 Task selesai dan terverifikasi
-- [ ] Pest test lulus 100%
-- [ ] Siap untuk tunneling ngrok dari user
+**Description:** Membuat modul bersama `resources/js/lib/admin-api.ts` untuk request admin terautentikasi dan mengintegrasikannya ke 7 halaman admin (`dashboard.tsx`, `donations.tsx`, `cms.tsx`, `programs.tsx`, `distributions.tsx`, `settings.tsx`, `users.tsx`) dengan penanganan error responsif (*no silent fail*, *no premature success toast*).
+
+**Acceptance criteria:**
+- [x] Modul `resources/js/lib/admin-api.ts` menyediakan fungsi `sendAdminJson<T>()` yang mem-parsing respons sukses dan error JSON backend.
+- [x] Aksi admin (simpan/hapus program, donasi, penyaluran, banner, faq, user, rekening) menunggu respons server sebelum menampilkan notifikasi.
+- [x] Jika server menolak dengan HTTP 422/403/500, tampilkan `toast.error(message)` dan batalkan perubahan state lokal.
+- [x] Notifikasi `toast.success` hanya muncul setelah server mengonfirmasi penyimpanan berhasil.
+
+**Verification:**
+- [x] Tests pass: `npm run types:check`
+- [x] Build succeeds: `npm run build`
+
+**Dependencies:** None
+
+**Files likely touched:**
+- `resources/js/lib/admin-api.ts` (baru)
+- `resources/js/pages/admin/dashboard.tsx`
+- `resources/js/pages/admin/donations.tsx`
+- `resources/js/pages/admin/cms.tsx`
+- `resources/js/pages/admin/programs.tsx`
+- `resources/js/pages/admin/distributions.tsx`
+- `resources/js/pages/admin/settings.tsx`
+- `resources/js/pages/admin/users.tsx`
+
+**Estimated scope:** Medium (8 files)
+
+---
+
+## Task 5: Pembersihan File Residu & Kode Mati
+
+**Description:** Menghapus file biner 327 KB `waqaf_yayasan_alfikririau` di root proyek, menghapus file boilerplate `resources/js/pages/welcome.tsx`, dan membersihkan referensinya di `resources/js/app.tsx`.
+
+**Acceptance criteria:**
+- [x] File biner `waqaf_yayasan_alfikririau` terhapus dari repositori.
+- [x] File `resources/js/pages/welcome.tsx` terhapus.
+- [x] `resources/js/app.tsx` bersih dari referensi `welcome.tsx`.
+- [x] Full test suite dan build aset berjalan sukses.
+
+**Verification:**
+- [x] Tests pass: `php artisan test --compact`
+- [x] Build succeeds: `npm run build && npm run types:check`
+
+**Dependencies:** Tasks 1-4
+
+**Files likely touched:**
+- `waqaf_yayasan_alfikririau` (hapus)
+- `resources/js/pages/welcome.tsx` (hapus)
+- `resources/js/app.tsx`
+
+**Estimated scope:** Small (3 files)
+
+---
+
+## Checkpoint: Final Verification
+
+- [x] Seluruh test Pest lulus 100% (79 passed, 9 skipped, 454 assertions).
+- [x] TypeScript check (`tsc --noEmit`) lulus tanpa error.
+- [x] Build aset Vite (`npm run build`) sukses tanpa warning.
+- [x] Format PHP (`vendor/bin/pint --dirty --format agent`) lulus 100%.
+- [x] Fitur demo tetap berfungsi normal.

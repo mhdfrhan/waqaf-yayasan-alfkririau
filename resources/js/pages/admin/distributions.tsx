@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { type ChangeEvent, type FormEvent, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { sendAdminJson } from '@/lib/admin-api';
 import {
     Dialog,
     DialogContent,
@@ -65,39 +66,6 @@ interface AdminDistributionsProps extends SharedAdminAuthProps {
     programs?: ProgramDetail[];
     disbursements?: DisbursementRecord[];
     ledger?: TransparencyLedgerSummary;
-}
-
-function getXsrfToken(): string {
-    if (typeof document === 'undefined') {
-        return '';
-    }
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : '';
-}
-
-async function sendAdminJson<T>(
-    url: string,
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-    payload?: Record<string, unknown>,
-): Promise<T | null> {
-    try {
-        const response = await fetch(url, {
-            method,
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-XSRF-TOKEN': getXsrfToken(),
-            },
-            body: payload ? JSON.stringify(payload) : undefined,
-        });
-        if (!response.ok) {
-            return null;
-        }
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
 }
 
 export default function AdminDistributionsPage() {
@@ -313,7 +281,7 @@ export default function AdminDistributionsPage() {
         setProofList((prev) => prev.filter((p) => p.id !== proofId));
     };
 
-    const handleSaveDisbursement = (e: FormEvent) => {
+    const handleSaveDisbursement = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
@@ -369,9 +337,37 @@ export default function AdminDistributionsPage() {
             proofImages: proofList,
         };
 
+        const url = editingId
+            ? `/admin/penyaluran/${encodeURIComponent(editingId)}`
+            : '/admin/penyaluran';
+        const method = editingId ? 'PUT' : 'POST';
+
+        const res = await sendAdminJson<{ disbursement?: DisbursementRecord }>(
+            url,
+            method,
+            {
+                programSlug: prog?.slug,
+                programTitle: payload.programTitle,
+                beneficiaryUnit: payload.beneficiaryUnit,
+                akadType: payload.akadType,
+                amount: payload.amount,
+                dateLabel: payload.dateLabel,
+                documentCode: payload.documentCode,
+                usageNote: payload.usageNote,
+                proofImages: payload.proofImages,
+            },
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menyimpan catatan penyaluran.');
+            return;
+        }
+
         const nextList = editingId
-            ? disbursements.map((d) => (d.id === editingId ? payload : d))
-            : [payload, ...disbursements];
+            ? disbursements.map((d) =>
+                  d.id === editingId ? (res.data?.disbursement ?? payload) : d,
+              )
+            : [res.data?.disbursement ?? payload, ...disbursements];
 
         setDisbursements(saveAdminDisbursements(nextList));
         appendAuditLog({
@@ -383,33 +379,6 @@ export default function AdminDistributionsPage() {
                 : `Mencatat penyaluran baru ${payload.documentCode} (${formatRupiah(payload.amount)}, ${payload.proofImages?.length ?? 0} foto bukti).`,
         });
 
-        const url = editingId
-            ? `/admin/penyaluran/${encodeURIComponent(editingId)}`
-            : '/admin/penyaluran';
-        const method = editingId ? 'PUT' : 'POST';
-
-        void sendAdminJson<{ disbursement?: DisbursementRecord }>(url, method, {
-            programSlug: prog?.slug,
-            programTitle: payload.programTitle,
-            beneficiaryUnit: payload.beneficiaryUnit,
-            akadType: payload.akadType,
-            amount: payload.amount,
-            dateLabel: payload.dateLabel,
-            documentCode: payload.documentCode,
-            usageNote: payload.usageNote,
-            proofImages: payload.proofImages,
-        }).then((res) => {
-            if (res?.disbursement) {
-                setDisbursements((prev) =>
-                    saveAdminDisbursements(
-                        prev.map((d) =>
-                            d.id === targetId ? res.disbursement! : d,
-                        ),
-                    ),
-                );
-            }
-        });
-
         setModalOpen(false);
         toast.success(
             editingId
@@ -418,10 +387,21 @@ export default function AdminDistributionsPage() {
         );
     };
 
-    const handleDeleteDisbursement = (item: DisbursementRecord) => {
+    const handleDeleteDisbursement = async (item: DisbursementRecord) => {
         if (isReadOnly) {
             return;
         }
+
+        const res = await sendAdminJson(
+            `/admin/penyaluran/${encodeURIComponent(item.id)}`,
+            'DELETE',
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus catatan penyaluran.');
+            return;
+        }
+
         const nextList = disbursements.filter((d) => d.id !== item.id);
         setDisbursements(saveAdminDisbursements(nextList));
         appendAuditLog({
@@ -430,10 +410,6 @@ export default function AdminDistributionsPage() {
             module: 'Penyaluran & Buku Besar',
             action: `Menghapus catatan penyaluran ${item.documentCode} (${formatRupiah(item.amount)}).`,
         });
-        void sendAdminJson(
-            `/admin/penyaluran/${encodeURIComponent(item.id)}`,
-            'DELETE',
-        );
         toast.success(
             `Catatan penyaluran ${item.documentCode} dihapus dan saldo pos dana telah dikembalikan.`,
         );

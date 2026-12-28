@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { sendAdminJson } from '@/lib/admin-api';
 import {
     Dialog,
     DialogContent,
@@ -54,39 +55,6 @@ import type {
 interface AdminDonationsProps extends SharedAdminAuthProps {
     programs?: ProgramDetail[];
     receipts?: PublicDonationReceipt[];
-}
-
-function getXsrfToken(): string {
-    if (typeof document === 'undefined') {
-        return '';
-    }
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : '';
-}
-
-async function sendAdminJson<T>(
-    url: string,
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-    payload?: Record<string, unknown>,
-): Promise<T | null> {
-    try {
-        const response = await fetch(url, {
-            method,
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-XSRF-TOKEN': getXsrfToken(),
-            },
-            body: payload ? JSON.stringify(payload) : undefined,
-        });
-        if (!response.ok) {
-            return null;
-        }
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
 }
 
 export default function AdminDonationsPage() {
@@ -237,7 +205,7 @@ export default function AdminDonationsPage() {
         setModalOpen(true);
     };
 
-    const handleChangeStatus = (
+    const handleChangeStatus = async (
         publicCode: string,
         invoiceNo: string,
         nextStatus: DonationStatus,
@@ -246,46 +214,55 @@ export default function AdminDonationsPage() {
             toast.error('Akun Auditor hanya memiliki akses baca (read-only).');
             return;
         }
-        updateMockDonationStatus(publicCode, nextStatus);
-        setReceipts((prev) =>
-            prev.map((item) =>
-                item.publicCode === publicCode
-                    ? {
-                          ...item,
-                          status: nextStatus,
-                          paidAtIso:
-                              nextStatus === 'paid'
-                                  ? (item.paidAtIso ?? new Date().toISOString())
-                                  : undefined,
-                      }
-                    : item,
-            ),
+
+        const res = await sendAdminJson<{ receipt?: PublicDonationReceipt }>(
+            `/admin/donasi/${encodeURIComponent(publicCode)}/status`,
+            'PATCH',
+            { status: nextStatus },
         );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal memperbarui status invoice.');
+            return;
+        }
+
+        updateMockDonationStatus(publicCode, nextStatus);
+        if (res.data?.receipt) {
+            setReceipts((prev) =>
+                prev.map((item) =>
+                    item.publicCode === publicCode ? res.data!.receipt! : item,
+                ),
+            );
+        } else {
+            setReceipts((prev) =>
+                prev.map((item) =>
+                    item.publicCode === publicCode
+                        ? {
+                              ...item,
+                              status: nextStatus,
+                              paidAtIso:
+                                  nextStatus === 'paid'
+                                      ? (item.paidAtIso ?? new Date().toISOString())
+                                      : undefined,
+                          }
+                        : item,
+                ),
+            );
+        }
+
         appendAuditLog({
             actor: user?.name,
             role: user?.role_label,
             module: 'Donasi & Verifikasi',
             action: `Mengubah status transaksi ${invoiceNo} menjadi ${nextStatus.toUpperCase()}.`,
         });
-        void sendAdminJson<{ receipt?: PublicDonationReceipt }>(
-            `/admin/donasi/${encodeURIComponent(publicCode)}/status`,
-            'PATCH',
-            { status: nextStatus },
-        ).then((res) => {
-            if (res?.receipt) {
-                setReceipts((prev) =>
-                    prev.map((item) =>
-                        item.publicCode === publicCode ? res.receipt! : item,
-                    ),
-                );
-            }
-        });
+
         toast.success(
             `Status invoice ${invoiceNo} diperbarui menjadi ${nextStatus === 'paid' ? 'Lunas' : nextStatus === 'expired' ? 'Kedaluwarsa / Refund' : 'Menunggu'}.`,
         );
     };
 
-    const handleSaveDonation = (e: FormEvent) => {
+    const handleSaveDonation = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
@@ -310,44 +287,7 @@ export default function AdminDonationsPage() {
             const cleanBehalf = formOnBehalfOf.trim() || undefined;
             const cleanPrayer = formPrayer.trim() || undefined;
 
-            updateMockDonationDetails(targetCode, {
-                programSlug: prog?.slug ?? formProgramSlug,
-                programTitle: prog?.title ?? 'Program Wakaf Al-Fikri',
-                akadType: prog?.akadType ?? 'wakaf',
-                donorDisplayName: cleanDonor,
-                onBehalfOf: cleanBehalf,
-                prayer: cleanPrayer,
-                baseAmount: amount,
-                paymentChannelCode: formChannel,
-                status: formStatus,
-            });
-            setReceipts((prev) =>
-                prev.map((item) =>
-                    item.publicCode === targetCode
-                        ? {
-                              ...item,
-                              programSlug: prog?.slug ?? formProgramSlug,
-                              programTitle:
-                                  prog?.title ?? 'Program Wakaf Al-Fikri',
-                              akadType: prog?.akadType ?? 'wakaf',
-                              donorDisplayName: cleanDonor,
-                              onBehalfOf: cleanBehalf,
-                              prayer: cleanPrayer,
-                              baseAmount: amount,
-                              totalAmount: amount,
-                              paymentChannelCode: formChannel,
-                              status: formStatus,
-                          }
-                        : item,
-                ),
-            );
-            appendAuditLog({
-                actor: user?.name,
-                role: user?.role_label,
-                module: 'Donasi & Verifikasi',
-                action: `Mengedit data transaksi ${targetCode} (${cleanDonor}, ${formatRupiah(amount)}).`,
-            });
-            void sendAdminJson<{ receipt?: PublicDonationReceipt }>(
+            const res = await sendAdminJson<{ receipt?: PublicDonationReceipt }>(
                 `/admin/donasi/${encodeURIComponent(targetCode)}`,
                 'PUT',
                 {
@@ -360,19 +300,87 @@ export default function AdminDonationsPage() {
                     payment_channel_code: formChannel,
                     status: formStatus,
                 },
-            ).then((res) => {
-                if (res?.receipt) {
-                    setReceipts((prev) =>
-                        prev.map((item) =>
-                            item.publicCode === targetCode
-                                ? res.receipt!
-                                : item,
-                        ),
-                    );
-                }
+            );
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal menyimpan perubahan transaksi.');
+                return;
+            }
+
+            updateMockDonationDetails(targetCode, {
+                programSlug: prog?.slug ?? formProgramSlug,
+                programTitle: prog?.title ?? 'Program Wakaf Al-Fikri',
+                akadType: prog?.akadType ?? 'wakaf',
+                donorDisplayName: cleanDonor,
+                onBehalfOf: cleanBehalf,
+                prayer: cleanPrayer,
+                baseAmount: amount,
+                paymentChannelCode: formChannel,
+                status: formStatus,
+            });
+
+            if (res.data?.receipt) {
+                setReceipts((prev) =>
+                    prev.map((item) =>
+                        item.publicCode === targetCode
+                            ? res.data!.receipt!
+                            : item,
+                    ),
+                );
+            } else {
+                setReceipts((prev) =>
+                    prev.map((item) =>
+                        item.publicCode === targetCode
+                            ? {
+                                  ...item,
+                                  programSlug: prog?.slug ?? formProgramSlug,
+                                  programTitle:
+                                      prog?.title ?? 'Program Wakaf Al-Fikri',
+                                  akadType: prog?.akadType ?? 'wakaf',
+                                  donorDisplayName: cleanDonor,
+                                  onBehalfOf: cleanBehalf,
+                                  prayer: cleanPrayer,
+                                  baseAmount: amount,
+                                  totalAmount: amount,
+                                  paymentChannelCode: formChannel,
+                                  status: formStatus,
+                              }
+                            : item,
+                    ),
+                );
+            }
+
+            appendAuditLog({
+                actor: user?.name,
+                role: user?.role_label,
+                module: 'Donasi & Verifikasi',
+                action: `Mengedit data transaksi ${targetCode} (${cleanDonor}, ${formatRupiah(amount)}).`,
             });
             toast.success('Perubahan data transaksi donasi berhasil disimpan.');
         } else {
+            const res = await sendAdminJson<{ receipt?: PublicDonationReceipt }>(
+                '/admin/donasi',
+                'POST',
+                {
+                    program_slug:
+                        prog?.slug ?? 'pembangunan-masjid-green-school',
+                    program_title: prog?.title ?? 'Program Wakaf Al-Fikri',
+                    akad_type: prog?.akadType ?? 'wakaf',
+                    donor_name: formDonorName.trim(),
+                    phone: formDonorPhone.trim() || '081234567890',
+                    on_behalf_of: formOnBehalfOf.trim() || null,
+                    prayer: formPrayer.trim() || null,
+                    base_amount: amount,
+                    payment_channel_code: formChannel,
+                    status: formStatus,
+                },
+            );
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal membukukan donasi offline.');
+                return;
+            }
+
             const created = saveMockDonation({
                 programSlug: prog?.slug ?? 'pembangunan-masjid-green-school',
                 programTitle: prog?.title ?? 'Program Wakaf Al-Fikri',
@@ -389,59 +397,45 @@ export default function AdminDonationsPage() {
                 expiryMinutes: 1440,
             });
 
-            const optimisticReceipt: PublicDonationReceipt =
-                formStatus === 'paid'
+            const newReceipt: PublicDonationReceipt =
+                res.data?.receipt ??
+                (formStatus === 'paid'
                     ? (updateMockDonationStatus(created.publicCode, 'paid') ?? {
                           ...created,
                           status: 'paid',
                       })
-                    : created;
+                    : created);
 
-            const tempCode = optimisticReceipt.publicCode;
-            setReceipts((prev) => [optimisticReceipt, ...prev]);
+            setReceipts((prev) => [newReceipt, ...prev]);
             appendAuditLog({
                 actor: user?.name,
                 role: user?.role_label,
                 module: 'Donasi & Verifikasi',
-                action: `Mencatat donasi offline baru ${optimisticReceipt.invoiceNo} atas nama ${formDonorName.trim()} sebesar ${formatRupiah(amount)}.`,
-            });
-            void sendAdminJson<{ receipt?: PublicDonationReceipt }>(
-                '/admin/donasi',
-                'POST',
-                {
-                    program_slug:
-                        prog?.slug ?? 'pembangunan-masjid-green-school',
-                    program_title: prog?.title ?? 'Program Wakaf Al-Fikri',
-                    akad_type: prog?.akadType ?? 'wakaf',
-                    donor_name: formDonorName.trim(),
-                    phone: formDonorPhone.trim() || '081234567890',
-                    on_behalf_of: formOnBehalfOf.trim() || null,
-                    prayer: formPrayer.trim() || null,
-                    base_amount: amount,
-                    payment_channel_code: formChannel,
-                    status: formStatus,
-                },
-            ).then((res) => {
-                if (res?.receipt) {
-                    setReceipts((prev) =>
-                        prev.map((item) =>
-                            item.publicCode === tempCode ? res.receipt! : item,
-                        ),
-                    );
-                }
+                action: `Mencatat donasi offline baru ${newReceipt.invoiceNo} atas nama ${formDonorName.trim()} sebesar ${formatRupiah(amount)}.`,
             });
             toast.success(
-                `Donasi offline ${optimisticReceipt.invoiceNo} berhasil dibukukan.`,
+                `Donasi offline ${newReceipt.invoiceNo} berhasil dibukukan.`,
             );
         }
 
         setModalOpen(false);
     };
 
-    const handleDeleteDonation = (item: PublicDonationReceipt) => {
+    const handleDeleteDonation = async (item: PublicDonationReceipt) => {
         if (isReadOnly) {
             return;
         }
+
+        const res = await sendAdminJson(
+            `/admin/donasi/${encodeURIComponent(item.publicCode)}`,
+            'DELETE',
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus transaksi.');
+            return;
+        }
+
         deleteMockDonation(item.publicCode);
         setReceipts((prev) =>
             prev.filter((r) => r.publicCode !== item.publicCode),
@@ -452,10 +446,6 @@ export default function AdminDonationsPage() {
             module: 'Donasi & Verifikasi',
             action: `Menghapus entri transaksi ${item.invoiceNo} (${item.donorDisplayName}).`,
         });
-        void sendAdminJson(
-            `/admin/donasi/${encodeURIComponent(item.publicCode)}`,
-            'DELETE',
-        );
         toast.success(`Transaksi ${item.invoiceNo} telah dihapus.`);
     };
 

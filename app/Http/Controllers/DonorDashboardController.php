@@ -44,6 +44,7 @@ class DonorDashboardController extends Controller
     {
         $request->validate([
             'invoiceNo' => ['required', 'string'],
+            'phone' => ['nullable', 'string', 'max:32'],
         ]);
 
         $invoiceNo = InputSanitizer::cleanText($request->string('invoiceNo')->toString(), 64);
@@ -63,6 +64,29 @@ class DonorDashboardController extends Controller
             return response()->json([
                 'message' => 'Invoice ini sudah tertaut ke akun wakif lain dan tidak dapat diklaim ulang.',
             ], 403);
+        }
+
+        if ($donation->user_id === $user?->id) {
+            return response()->json([
+                'receipt' => $this->presenter->donationReceipt($donation),
+                'message' => 'Invoice ini sudah berada di dalam portofolio akun Anda.',
+            ]);
+        }
+
+        $donationPhone = (string) ($donation->normalized_phone ?: InputSanitizer::normalizePhone($donation->donor_phone ?? ''));
+        $userPhone = $user ? InputSanitizer::normalizePhone($user->phone ?? '') : '';
+        $inputPhone = $request->filled('phone') ? InputSanitizer::normalizePhone($request->string('phone')->toString()) : '';
+
+        $emailMatches = ($user && ! empty($donation->donor_email) && strtolower(trim((string) $user->email)) === strtolower(trim((string) $donation->donor_email)));
+        $phoneMatches = ($donationPhone !== '' && (
+            ($userPhone !== '' && $userPhone === $donationPhone)
+            || ($inputPhone !== '' && $inputPhone === $donationPhone)
+        ));
+
+        if (! $emailMatches && ! $phoneMatches) {
+            return response()->json([
+                'message' => 'Nomor WhatsApp atau Email tidak sesuai dengan data donasi pada invoice ini. Masukkan nomor WhatsApp yang digunakan saat berdonasi.',
+            ], 422);
         }
 
         $donation->update([

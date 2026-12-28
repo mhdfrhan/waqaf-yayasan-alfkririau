@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { toast } from 'sonner';
+import { sendAdminJson } from '@/lib/admin-api';
 import { SearchableSelect } from '@/components/ui/searchable-select';
 import type { SharedAdminAuthProps } from '@/layouts/admin-layout';
 import {
@@ -19,39 +20,6 @@ import {
 } from '@/lib/admin-storage';
 import { cn } from '@/lib/utils';
 import type { BannerItem, FaqItem } from '@/types/waqaf';
-
-function getXsrfToken(): string {
-    if (typeof document === 'undefined') {
-        return '';
-    }
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : '';
-}
-
-async function sendAdminJson<T>(
-    url: string,
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-    payload?: Record<string, unknown>,
-): Promise<T | null> {
-    try {
-        const response = await fetch(url, {
-            method,
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-XSRF-TOKEN': getXsrfToken(),
-            },
-            body: payload ? JSON.stringify(payload) : undefined,
-        });
-        if (!response.ok) {
-            return null;
-        }
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
-}
 
 export default function AdminCmsPage() {
     const page = usePage<SharedAdminAuthProps>();
@@ -88,7 +56,7 @@ export default function AdminCmsPage() {
     const [faqAnswer, setFaqAnswer] = useState('');
 
     // Banner Handlers
-    const handleSaveBanner = (e: FormEvent) => {
+    const handleSaveBanner = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
@@ -104,7 +72,16 @@ export default function AdminCmsPage() {
         };
         if (editingBannerId) {
             const targetId = editingBannerId;
-            const next = banners.map((b) =>
+            const res = await sendAdminJson<{ banners?: BannerItem[] }>(
+                `/admin/cms/banners/${encodeURIComponent(targetId)}`,
+                'PUT',
+                payload,
+            );
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal memperbarui slide banner.');
+                return;
+            }
+            const next = res.data?.banners ?? banners.map((b) =>
                 b.id === targetId
                     ? {
                           ...b,
@@ -119,19 +96,19 @@ export default function AdminCmsPage() {
                 module: 'Konten & Publikasi',
                 action: `Memperbarui slide banner "${bannerAlt.trim()}".`,
             });
-            void sendAdminJson<{ banners?: BannerItem[] }>(
-                `/admin/cms/banners/${encodeURIComponent(targetId)}`,
-                'PUT',
-                payload,
-            ).then((res) => {
-                if (res?.banners) {
-                    setBanners(saveAdminBanners(res.banners));
-                }
-            });
             setEditingBannerId(null);
             toast.success('Slide banner beranda berhasil diperbarui.');
         } else {
-            const next = [
+            const res = await sendAdminJson<{ banners?: BannerItem[] }>(
+                '/admin/cms/banners',
+                'POST',
+                payload,
+            );
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal menambahkan slide banner.');
+                return;
+            }
+            const next = res.data?.banners ?? [
                 ...banners,
                 {
                     id: `banner-${Date.now()}`,
@@ -145,21 +122,12 @@ export default function AdminCmsPage() {
                 module: 'Konten & Publikasi',
                 action: `Menambahkan slide banner baru "${bannerAlt.trim()}".`,
             });
-            void sendAdminJson<{ banners?: BannerItem[] }>(
-                '/admin/cms/banners',
-                'POST',
-                payload,
-            ).then((res) => {
-                if (res?.banners) {
-                    setBanners(saveAdminBanners(res.banners));
-                }
-            });
             toast.success('Slide banner baru ditambahkan.');
         }
         setBannerAlt('');
     };
 
-    const handleDeleteBanner = (id: string) => {
+    const handleDeleteBanner = async (id: string) => {
         if (isReadOnly) {
             return;
         }
@@ -167,21 +135,21 @@ export default function AdminCmsPage() {
             toast.error('Minimal 1 banner utama wajib tetap aktif di beranda.');
             return;
         }
-        const next = banners.filter((item) => item.id !== id);
-        setBanners(saveAdminBanners(next));
-        void sendAdminJson<{ banners?: BannerItem[] }>(
+        const res = await sendAdminJson<{ banners?: BannerItem[] }>(
             `/admin/cms/banners/${encodeURIComponent(id)}`,
             'DELETE',
-        ).then((res) => {
-            if (res?.banners) {
-                setBanners(saveAdminBanners(res.banners));
-            }
-        });
+        );
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus slide banner.');
+            return;
+        }
+        const next = res.data?.banners ?? banners.filter((item) => item.id !== id);
+        setBanners(saveAdminBanners(next));
         toast.success('Slide banner dihapus dari daftar.');
     };
 
     // FAQ Handlers
-    const handleSaveFaq = (e: FormEvent) => {
+    const handleSaveFaq = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
@@ -197,7 +165,16 @@ export default function AdminCmsPage() {
         };
         if (editingFaqId) {
             const targetId = editingFaqId;
-            const next = faqs.map((f) =>
+            const res = await sendAdminJson<{ faqs?: FaqItem[] }>(
+                `/admin/cms/faqs/${encodeURIComponent(targetId)}`,
+                'PUT',
+                payload,
+            );
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal memperbarui FAQ.');
+                return;
+            }
+            const next = res.data?.faqs ?? faqs.map((f) =>
                 f.id === targetId
                     ? {
                           ...f,
@@ -212,19 +189,19 @@ export default function AdminCmsPage() {
                 module: 'Konten & Publikasi',
                 action: `Memperbarui pertanyaan FAQ "${faqQuestion.trim()}".`,
             });
-            void sendAdminJson<{ faqs?: FaqItem[] }>(
-                `/admin/cms/faqs/${encodeURIComponent(targetId)}`,
-                'PUT',
-                payload,
-            ).then((res) => {
-                if (res?.faqs) {
-                    setFaqs(saveAdminFaqs(res.faqs));
-                }
-            });
             setEditingFaqId(null);
             toast.success('Pertanyaan FAQ berhasil diperbarui.');
         } else {
-            const next = [
+            const res = await sendAdminJson<{ faqs?: FaqItem[] }>(
+                '/admin/cms/faqs',
+                'POST',
+                payload,
+            );
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal menambahkan FAQ.');
+                return;
+            }
+            const next = res.data?.faqs ?? [
                 {
                     id: `faq-${Date.now()}`,
                     ...payload,
@@ -238,35 +215,26 @@ export default function AdminCmsPage() {
                 module: 'Konten & Publikasi',
                 action: `Menambahkan pertanyaan FAQ baru "${faqQuestion.trim()}".`,
             });
-            void sendAdminJson<{ faqs?: FaqItem[] }>(
-                '/admin/cms/faqs',
-                'POST',
-                payload,
-            ).then((res) => {
-                if (res?.faqs) {
-                    setFaqs(saveAdminFaqs(res.faqs));
-                }
-            });
             toast.success('Pertanyaan FAQ baru berhasil ditambahkan.');
         }
         setFaqQuestion('');
         setFaqAnswer('');
     };
 
-    const handleDeleteFaq = (id: string) => {
+    const handleDeleteFaq = async (id: string) => {
         if (isReadOnly) {
             return;
         }
-        const next = faqs.filter((item) => item.id !== id);
-        setFaqs(saveAdminFaqs(next));
-        void sendAdminJson<{ faqs?: FaqItem[] }>(
+        const res = await sendAdminJson<{ faqs?: FaqItem[] }>(
             `/admin/cms/faqs/${encodeURIComponent(id)}`,
             'DELETE',
-        ).then((res) => {
-            if (res?.faqs) {
-                setFaqs(saveAdminFaqs(res.faqs));
-            }
-        });
+        );
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus FAQ.');
+            return;
+        }
+        const next = res.data?.faqs ?? faqs.filter((item) => item.id !== id);
+        setFaqs(saveAdminFaqs(next));
         toast.success('Item FAQ dihapus.');
     };
 

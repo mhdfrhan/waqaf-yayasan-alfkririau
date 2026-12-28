@@ -1,96 +1,65 @@
-# Implementation Plan: Integrasi Payment Gateway Midtrans Snap (Sandbox QRIS, VA & Webhook Callback)
+# Implementation Plan: Penyempurnaan Sistem & Perbaikan Bug Pra-Produksi (Poin 1-5)
 
 ## Overview
 
-Mengintegrasikan gerbang pembayaran resmi **Midtrans Snap** (mode Sandbox) ke dalam alur donasi platform Yayasan Wakaf Islam Al-Fikri Riau. Integrasi ini memungkinkan donatur menunaikan wakaf/infaq menggunakan antarmuka pembayaran resmi (popup Snap) dengan dukungan pembayaran instan QRIS (GoPay, ShopeePay, seluruh aplikasi perbankan/e-wallet berstandar QRIS) dan Virtual Account (BSI, BCA, BRI, BNI, Mandiri). Sistem dilengkapi endpoint Webhook Notification (`POST /api/webhooks/midtrans`) yang tervalidasi secara kriptografis menggunakan algoritma `SHA512` untuk memperbarui status transaksi secara atomik dan mengeksekusi penambahan saldo buku besar di MySQL secara real-time.
+Rencana implementasi perbaikan sistem pra-produksi tahap demo untuk menyempurnakan keandalan, integritas data, dan penanganan error pada Platform Wakaf & Infaq Yayasan Wakaf Islam Al-Fikri Riau. Seluruh perbaikan ini **mempertahankan fitur demo secara utuh** (demo login, simulator status, mock fallbacks tetap berfungsi normal).
 
 ---
 
-## Kredensial & Konfigurasi Sandbox
+## Architecture & Logic Decisions
 
-Berdasarkan spesifikasi yang diberikan:
+1. **Penerbitan Kode Sertifikat Otomatis per Akad (`WaqafLedgerService`)**:
+   - Di method `updateDonationStatus()`, tambahkan logika prefix otomatis:
+     - Akad Wakaf: `SAW/BW-AF/2026/{suffix}`
+     - Akad Infaq: `SAI/UPZ-AF/2026/{suffix}`
+   - Memastikan saat status donasi berubah menjadi `paid` (baik via webhook Midtrans maupun tombol verifikasi admin), kedua akad syariah selalu memiliki nomor tanda terima resmi.
 
-- `MIDTRANS_SERVER_KEY`: `SB-Mid-server-96mxeaxXw6-iExhuekozaiWv`
-- `MIDTRANS_CLIENT_KEY`: `SB-Mid-client-Cz13DffkKurAf5s7`
-- `MIDTRANS_IS_PRODUCTION`: `false`
-- `MIDTRANS_IS_3DS`: `false`
-- `MIDTRANS_IS_SANITIZED`: `true`
-- `MIDTRANS_SNAP_URL`: `https://app.sandbox.midtrans.com/snap/snap.js`
-- `SNAP_API_BASE_URL`: `https://app.sandbox.midtrans.com/snap/v1`
+2. **Generator QR Code Lokal/Offline di Sisi Klien (`certificate-renderer.ts`)**:
+   - Menghapus ketergantungan fetch eksternal ke `https://api.qrserver.com/...`.
+   - Menggunakan library `qrcode` (sudah terinstal dan tervalidasi di node_modules) untuk menghasilkan Data URL secara lokal di memori browser via `QRCode.toDataURL()`.
+   - Menjamin proses render Sertifikat Apresiasi Wakaf/Infaq (PNG 300 DPI) berjalan instan 100% tanpa risiko blank saat offline atau koneksi internet lambat.
 
----
+3. **Sentralisasi Admin API Client & Error Handling Responsif (`admin-api.ts`)**:
+   - Membuat utilitas bersama `resources/js/lib/admin-api.ts` yang menangani pembacaan cookie `XSRF-TOKEN`, pengiriman payload JSON, dan parsing respons backend yang terstruktur (`{ ok: boolean, data?: T, message?: string }`).
+   - Memperbaiki seluruh halaman admin (`donations.tsx`, `cms.tsx`, `programs.tsx`, `distributions.tsx`, `settings.tsx`, `users.tsx`) agar menunggu (`await`) respons server.
+   - Menghilangkan *optimistic false toast*: jika server mengembalikan error (misal 422 validasi / 403 izin / batas saldo), tampilkan `toast.error(message)` dan batalkan perubahan state lokal. Jika sukses, baru tampilkan `toast.success()`.
 
-## Architecture & Security Decisions
+4. **Proteksi & Validasi Klaim Invoice Guest (`DonorDashboardController` & `dashboard.tsx`)**:
+   - Menambahkan verifikasi kecocokan nomor telepon: invoice hanya dapat diklaim jika `normalized_phone` invoice cocok dengan nomor telepon akun donatur yang sedang login, atau pengguna menyertakan nomor WhatsApp yang sesuai.
+   - Memperbaiki bug kontrol alur di `resources/js/pages/dashboard.tsx` (bug *double toast* di mana pesan error 422 langsung tertimpa pesan sukses palsu karena ketiadaan `return`).
 
-1. **Komunikasi REST API Native (`Illuminate\Support\Facades\Http`)**:
-    - Menggunakan klien HTTP bawaan Laravel dengan autentikasi `Basic` (`base64_encode($serverKey . ':')`), timeout 15 detik, dan automatic retry 2x. Pendekatan ini menghindari ketergantungan library pihak ketiga yang usang dan memberi kendali penuh atas request/response lifecycle.
-2. **Skema Pembayaran & QRIS Prioritas**:
-    - Parameter `enabled_payments` pada payload Snap:
-      `['qris', 'gopay', 'shopeepay', 'bca_va', 'bni_va', 'bri_va', 'echannel', 'permata_va', 'cimb_va']`.
-    - QRIS disetel aktif di baris pertama opsi pembayaran sehingga langsung tampil jelas saat popup Snap terbuka di layar desktop maupun smartphone.
-3. **Penyimpanan Token & URL Snap pada Database**:
-    - Menambahkan kolom `snap_token` (`string(100)->nullable()`) dan `snap_redirect_url` (`text()->nullable()`) pada tabel `donations`.
-    - Hal ini memungkinkan donatur yang sempat menutup popup pembayaran dapat membuka kembali Snap pembayaran di halaman `/donasi/{code}` tanpa perlu membuat transaksi duplikat.
-4. **Keamanan Webhook Notification & Verifikasi Tanda Tangan SHA512**:
-    - Formula Signature Midtrans resmi:
-      $$\text{Signature} = \text{hash('sha512', } \text{order\_id} + \text{status\_code} + \text{gross\_amount} + \text{server\_key} \text{)}$$
-    - Request callback diverifikasi menggunakan `hash_equals()` untuk mencegah _timing attacks_.
-    - Rute `api/webhooks/midtrans` dikecualikan dari proteksi CSRF pada `bootstrap/app.php` (`validateCsrfTokens(except: ['api/webhooks/midtrans'])`).
-5. **Transisi Status Atomik (`WaqafLedgerService`)**:
-    - Ketika Midtrans mengirim notifikasi `settlement` atau `capture` (dengan `fraud_status === 'accept'`):
-        - Transaksi dikunci dengan `lockForUpdate()` di dalam `DB::transaction()`.
-        - Status donasi berubah menjadi `paid` dan `paid_at` diisi waktu penyelesaian.
-        - Nomor Sertifikat Wakaf resmi (`SAW/BW-AF/2026/XXXXXX`) diterbitkan otomatis.
-        - `collected_amount` dan `donor_count` program terkait bertambah secara atomik.
-        - Audit log tercatat otomatis untuk transparansi.
-    - Status `expire` mengubah donasi menjadi `expired`.
-    - Status `cancel` atau `deny` mengubah donasi menjadi `failed`.
+5. **Pembersihan Residu & Kode Mati**:
+   - Menghapus file biner 327 KB `waqaf_yayasan_alfikririau` di root proyek.
+   - Menghapus file boilerplate starter kit `resources/js/pages/welcome.tsx` dan membersihkan referensinya di `resources/js/app.tsx`.
 
 ---
 
 ## Task List
 
-### Phase 1: Konfigurasi Lingkungan, Services Config & Migrasi Skema
+### Phase 1: Backend Domain Logic & Security (Poin 1 & 4)
+- [ ] **Task 1**: Perbaikan nomor sertifikat akad infaq di `WaqafLedgerService::updateDonationStatus` & unit/feature test.
+- [ ] **Task 2**: Proteksi verifikasi nomor WhatsApp pada klaim invoice donasi guest di `DonorDashboardController` & perbaikan bug alur di `dashboard.tsx`.
 
-- [x] **Task 1**: Konfigurasi Kredensial Midtrans di `.env`, `config/services.php`, dan migrasi field `snap_token` serta `snap_redirect_url` pada tabel `donations`.
+### Checkpoint: Backend & Domain
+- [ ] Pest test lulus 100% (`php artisan test`).
 
-### Checkpoint: Foundation
+### Phase 2: Frontend Reliability & Admin Error Handling (Poin 2 & 3)
+- [ ] **Task 3**: Generator QR Code lokal offline pada render Canvas sertifikat (`certificate-renderer.ts`).
+- [ ] **Task 4**: Utilitas terpusat `admin-api.ts` dan penanganan error responsif di 6 modul panel admin.
 
-- [x] Database migration berjalan bersih, konfigurasi `config('services.midtrans')` terbaca valid.
-
-### Phase 2: Service Backend Midtrans & Integrasi Checkout
-
-- [x] **Task 2**: Buat `App\Services\MidtransService` untuk komunikasi Snap API (`createTransaction`) dengan payload QRIS dan VA lengkap.
-- [x] **Task 3**: Integrasikan `MidtransService` ke `DonationController::store` dan perbarui DTO `PublicDonationReceipt` di `WaqafPresenter.php` serta kontrak TypeScript `resources/js/types/waqaf.ts`.
-- [x] **Task 4**: Integrasikan script Snap JS dan modal popup pembayaran Midtrans di halaman frontend React (`donation-modal.tsx` dan `public/donation/status.tsx`).
-
-### Checkpoint: Core Features
-
-- [x] Donasi baru dari frontend berhasil mendapatkan `snap_token` riil dari server Sandbox Midtrans dan popup Snap menampilkan QRIS.
-
-### Phase 3: Webhook Notification Callback & Pengujian Keamanan
-
-- [x] **Task 5**: Buat `App\Http\Controllers\Api\MidtransWebhookController`, daftarkan rute `POST /api/webhooks/midtrans`, kecualikan dari proteksi CSRF di `bootstrap/app.php`, dan hubungkan ke `WaqafLedgerService`.
-- [x] **Task 6**: Tulis pengujian otomatis Pest (`MidtransPaymentAndWebhookTest`) untuk memvalidasi pembuatan Snap token, penolakan signature palsu, dan transisi status atomik `settlement`/`expire`.
-- [x] **Task 7**: Siapkan dokumentasi instruksi pengujian lokal via tunneling ngrok untuk pengujian live webhook oleh user.
+### Phase 3: Cleanup & Verifikasi (Poin 5)
+- [ ] **Task 5**: Pembersihan file residu (`waqaf_yayasan_alfikririau` & `welcome.tsx`), typecheck, dan full build.
 
 ### Checkpoint: Complete
-
-- [x] Seluruh pengujian Pest lulus 100%, linter/typecheck lolos, dan panduan ngrok siap digunakan.
+- [ ] Seluruh pengujian otomatis Pest lulus.
+- [ ] `npm run types:check` dan `npm run build` sukses tanpa error.
 
 ---
 
 ## Risks and Mitigations
 
-| Risk                                                                                              | Impact     | Mitigation                                                                                                                                                            |
-| :------------------------------------------------------------------------------------------------ | :--------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Spoofed Webhook Notification** (Pihak luar memalsukan callback lunas)                           | **High**   | Wajib memverifikasi tanda tangan kriptografis SHA512 `order_id + status_code + gross_amount + server_key` dengan `hash_equals()`.                                     |
-| **Duplicate Webhook Delivery** (Midtrans mengirim webhook berulang kali / at-least-once delivery) | **Medium** | Desain idempoten pada `WaqafLedgerService`: jika status donasi sudah `paid`, notifikasi duplikat diabaikan dengan aman tanpa menambah saldo ganda.                    |
-| **User Menutup Popup Snap Sebelum Bayar**                                                         | **Low**    | `snap_token` disimpan permanen di database sehingga tombol _"Bayar Sekarang via Midtrans"_ di halaman status `/donasi/{code}` dapat membuka kembali popup pembayaran. |
-| **Sandbox Rate-Limit / Koneksi Lambat**                                                           | **Low**    | Gunakan timeout 15s dan retry policy 2x dengan logging lengkap saat komunikasi HTTP ke endpoint Snap.                                                                 |
-
----
-
-## Open Questions
-
-- Tidak ada pertanyaan terbuka; spesifikasi API keys, skema QRIS prioritas, dan metode callback telah lengkap.
+| Risk | Impact | Mitigation |
+| :--- | :--- | :--- |
+| **Klaim donasi gagal bagi wakif lama tanpa nomor telepon di profil** | Medium | Izinkan request menyertakan `phone` verifikasi jika profil akun belum memiliki nomor telepon. |
+| **Paket `qrcode` memperbesar ukuran bundle client** | Low | Tree-shaken hanya modul `toDataURL` yang ringan (~20KB) dan hanya dievaluasi saat user klik unduh sertifikat. |
+| **Admin form error rollback membingungkan input user** | Low | Modal admin tetap terbuka saat error 422 sehingga user dapat langsung memperbaiki field yang keliru. |

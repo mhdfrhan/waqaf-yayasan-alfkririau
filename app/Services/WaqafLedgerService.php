@@ -122,8 +122,9 @@ class WaqafLedgerService
             $locked->status = $nextStatus;
             if ($nextStatus === 'paid') {
                 $locked->paid_at = $locked->paid_at ?? now();
-                if ($locked->akad_type === 'wakaf' && ! $locked->certificate_code) {
-                    $locked->certificate_code = 'SAW/BW-AF/2026/'.$suffix;
+                if (! $locked->certificate_code) {
+                    $prefix = $locked->akad_type === 'infaq' ? 'SAI/UPZ-AF/2026/' : 'SAW/BW-AF/2026/';
+                    $locked->certificate_code = $prefix.$suffix;
                 }
             } elseif ($nextStatus === 'pending') {
                 $locked->paid_at = null;

@@ -1,3 +1,4 @@
+import QRCode from 'qrcode';
 import { formatRupiah } from '@/lib/currency';
 import type { PublicDonationReceipt } from '@/types/waqaf';
 
@@ -255,19 +256,34 @@ export async function downloadCertificatePng(
     ctx.fillText('Nomor Referensi: ' + receipt.invoiceNo, 200, footerY + 60);
     ctx.fillText('Tanggal Terbit: ' + formattedDate, 200, footerY + 90);
 
-    // Center Column: Official Verification QR Code
-    const verifQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
+    // Center Column: Official Verification QR Code (Generated locally offline)
+    const verifTarget =
         receipt.verificationUrl ||
-            `https://waqaf.alfikririau.sch.id/donasi/${receipt.publicCode}`,
-    )}`;
-    const qrImg = new Image();
-    qrImg.crossOrigin = 'anonymous';
-    const qrPromise = new Promise<void>((res) => {
-        qrImg.onload = () => res();
-        qrImg.onerror = () => res();
-        qrImg.src = verifQrUrl;
-    });
-    await qrPromise;
+        `https://waqaf.alfikririau.sch.id/donasi/${receipt.publicCode}`;
+
+    let qrImg: HTMLImageElement | null = null;
+    try {
+        const qrDataUrl = await QRCode.toDataURL(verifTarget, {
+            width: 240,
+            margin: 1,
+            color: {
+                dark: '#081F14',
+                light: '#FFFFFF',
+            },
+        });
+        const img = new Image();
+        const qrPromise = new Promise<void>((res) => {
+            img.onload = () => res();
+            img.onerror = () => res();
+            img.src = qrDataUrl;
+        });
+        await qrPromise;
+        if (img.complete && img.naturalWidth > 0) {
+            qrImg = img;
+        }
+    } catch {
+        // Continue gracefully if local QR generation encounters an issue
+    }
 
     const qrSize = 130;
     const qrX = width / 2 - qrSize / 2;
@@ -282,7 +298,7 @@ export async function downloadCertificatePng(
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    if (qrImg.complete && qrImg.naturalWidth > 0) {
+    if (qrImg) {
         ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
     }
 

@@ -97,6 +97,24 @@ test('simulating paid status atomically increments program collected amount and 
         ->and($paidRes->json('receipt.certificateCode'))->toStartWith('SAW/BW-AF/2026/')
         ->and($program->fresh()->collected_amount)->toBe($initialCollected + 1_000_000)
         ->and($program->fresh()->donor_count)->toBe($initialDonors + 1);
+
+    // Test transition for infaq akad receives SAI/UPZ-AF/ certificate prefix
+    $infaqCreate = $this->postJson('/donasi', [
+        'programSlug' => $program->slug,
+        'akadType' => 'infaq',
+        'baseAmount' => 50_000,
+        'donorName' => 'Hamba Allah',
+        'phone' => '081233445566',
+        'paymentChannelCode' => 'qris',
+    ])->assertCreated();
+
+    $infaqCode = $infaqCreate->json('receipt.publicCode');
+    $infaqPaid = $this->patchJson("/donasi/{$infaqCode}/status", [
+        'status' => 'paid',
+    ])->assertOk();
+
+    expect($infaqPaid->json('receipt.status'))->toBe('paid')
+        ->and($infaqPaid->json('receipt.certificateCode'))->toStartWith('SAI/UPZ-AF/2026/');
 });
 
 test('donation lookup requires matching invoice and normalized whatsapp phone', function () {
@@ -288,4 +306,56 @@ test('donor cannot hijack another users linked donation invoice via link-donatio
             'invoiceNo' => $donation->invoice_no,
         ])
         ->assertForbidden();
+});
+
+test('donor must verify phone or email to link guest donation invoice', function () {
+    $donor = User::factory()->wakif()->create([
+        'phone' => '081299990000',
+        'email' => 'wakif.asli@example.com',
+    ]);
+
+    $guestDonation = Donation::query()->create([
+        'public_code' => '01JGUESTTEST01',
+        'invoice_no' => 'AF-2611-GUEST01',
+        'program_slug' => 'pembangunan-masjid-green-school',
+        'program_title' => 'Pembangunan Masjid Green School',
+        'akad_type' => 'wakaf',
+        'donor_name' => 'H. Fulan',
+        'donor_phone' => '081377778888',
+        'normalized_phone' => '081377778888',
+        'donor_email' => 'fulan@example.com',
+        'base_amount' => 100_000,
+        'fee_amount' => 0,
+        'total_amount' => 100_000,
+        'payment_channel_code' => 'qris',
+        'payment_code' => 'QRIS-TEST-123',
+        'status' => 'paid',
+        'expires_at' => now()->addDay(),
+        'source' => 'web_portal',
+        'user_id' => null,
+    ]);
+
+    // Attempting to link with wrong phone fails
+    $this->actingAs($donor)
+        ->postJson('/dashboard/link-donation', [
+            'invoiceNo' => $guestDonation->invoice_no,
+            'phone' => '089900001111',
+        ])
+        ->assertStatus(422)
+        ->assertJsonFragment([
+            'message' => 'Nomor WhatsApp atau Email tidak sesuai dengan data donasi pada invoice ini. Masukkan nomor WhatsApp yang digunakan saat berdonasi.',
+        ]);
+
+    expect($guestDonation->fresh()->user_id)->toBeNull();
+
+    // Linking with matching donation phone succeeds
+    $this->actingAs($donor)
+        ->postJson('/dashboard/link-donation', [
+            'invoiceNo' => $guestDonation->invoice_no,
+            'phone' => '0813-7777-8888',
+        ])
+        ->assertOk()
+        ->assertJsonPath('receipt.publicCode', '01JGUESTTEST01');
+
+    expect($guestDonation->fresh()->user_id)->toBe($donor->id);
 });

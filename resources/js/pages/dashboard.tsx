@@ -72,6 +72,8 @@ export default function DonorDashboardPage({
         'semua',
     );
     const [guestInvoiceInput, setGuestInvoiceInput] = useState('');
+    const [guestPhoneInput, setGuestPhoneInput] = useState('');
+    const [isLinking, setIsLinking] = useState(false);
 
     useEffect(() => {
         setReceipts(mergeReceipts(serverReceipts));
@@ -108,6 +110,7 @@ export default function DonorDashboardPage({
             return;
         }
 
+        setIsLinking(true);
         try {
             const res = await fetch('/dashboard/link-donation', {
                 method: 'POST',
@@ -118,6 +121,7 @@ export default function DonorDashboardPage({
                 },
                 body: JSON.stringify({
                     invoiceNo: guestInvoiceInput.trim(),
+                    phone: guestPhoneInput.trim() || undefined,
                 }),
             });
 
@@ -142,27 +146,22 @@ export default function DonorDashboardPage({
                         `Invoice ${guestInvoiceInput.trim().toUpperCase()} berhasil ditautkan ke portofolio akun Anda.`,
                 );
                 setGuestInvoiceInput('');
+                setGuestPhoneInput('');
                 return;
             }
 
-            if (res.status === 422) {
-                const errData = (await res.json().catch(() => null)) as {
-                    message?: string;
-                } | null;
-                toast.error(
-                    errData?.message ??
-                        'Nomor Referensi Invoice tidak ditemukan.',
-                );
-                return;
-            }
+            const errData = (await res.json().catch(() => null)) as {
+                message?: string;
+            } | null;
+            toast.error(
+                errData?.message ??
+                    'Gagal menautkan invoice. Pastikan data invoice dan nomor WhatsApp sesuai.',
+            );
         } catch {
-            // Fallback to local confirmation in offline preview
+            toast.error('Gagal terhubung ke server saat menautkan invoice.');
+        } finally {
+            setIsLinking(false);
         }
-
-        toast.success(
-            `Invoice ${guestInvoiceInput.trim().toUpperCase()} berhasil ditautkan ke portofolio akun Anda.`,
-        );
-        setGuestInvoiceInput('');
     };
 
     return (
@@ -407,7 +406,7 @@ export default function DonorDashboardPage({
                             </div>
                             <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
                                 Pernah berwakaf sebelum masuk ke akun? Masukkan
-                                Nomor Referensi Invoice untuk menautkannya ke
+                                Nomor Referensi Invoice dan nomor WhatsApp yang digunakan saat donasi untuk menautkannya ke
                                 portofolio Anda.
                             </p>
                             <div className="mt-4 space-y-2.5">
@@ -417,18 +416,31 @@ export default function DonorDashboardPage({
                                     onChange={(e) =>
                                         setGuestInvoiceInput(e.target.value)
                                     }
-                                    placeholder="Contoh: AF-2611-000104"
+                                    placeholder="Nomor Invoice: AF-2611-000104"
                                     aria-label="Nomor Referensi Invoice Guest"
-                                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#10325E] uppercase tabular-nums placeholder:normal-case focus:border-[#286119] focus:ring-2 focus:ring-[#286119]/20 focus:outline-hidden"
+                                    disabled={isLinking}
+                                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#10325E] uppercase tabular-nums placeholder:normal-case focus:border-[#286119] focus:ring-2 focus:ring-[#286119]/20 focus:outline-hidden disabled:bg-slate-50"
+                                />
+                                <input
+                                    type="tel"
+                                    value={guestPhoneInput}
+                                    onChange={(e) =>
+                                        setGuestPhoneInput(e.target.value)
+                                    }
+                                    placeholder="No. WhatsApp Donasi (contoh: 0812...)"
+                                    aria-label="Nomor WhatsApp Donatur"
+                                    disabled={isLinking}
+                                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#10325E] tabular-nums focus:border-[#286119] focus:ring-2 focus:ring-[#286119]/20 focus:outline-hidden disabled:bg-slate-50"
                                 />
                                 <button
                                     type="button"
+                                    disabled={isLinking}
                                     onClick={() =>
                                         void handleLinkGuestDonation()
                                     }
-                                    className="flex h-10 w-full cursor-pointer items-center justify-center rounded-xl bg-[#3D7C20] px-4 text-xs font-bold text-white transition hover:bg-[#286119]"
+                                    className="flex h-10 w-full cursor-pointer items-center justify-center rounded-xl bg-[#3D7C20] px-4 text-xs font-bold text-white transition hover:bg-[#286119] disabled:cursor-not-allowed disabled:opacity-60"
                                 >
-                                    Tautkan Invoice ke Akun Saya
+                                    {isLinking ? 'Memverifikasi...' : 'Tautkan Invoice ke Akun Saya'}
                                 </button>
                             </div>
                         </div>

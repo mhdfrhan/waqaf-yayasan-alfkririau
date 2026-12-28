@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { sendAdminJson } from '@/lib/admin-api';
 import {
     Dialog,
     DialogContent,
@@ -35,39 +36,6 @@ import {
 } from '@/lib/admin-storage';
 import { exportAuditLogsReport } from '@/lib/export-reports';
 import { cn } from '@/lib/utils';
-
-function getXsrfToken(): string {
-    if (typeof document === 'undefined') {
-        return '';
-    }
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : '';
-}
-
-async function sendAdminJson<T>(
-    url: string,
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-    payload?: Record<string, unknown>,
-): Promise<T | null> {
-    try {
-        const response = await fetch(url, {
-            method,
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-XSRF-TOKEN': getXsrfToken(),
-            },
-            body: payload ? JSON.stringify(payload) : undefined,
-        });
-        if (!response.ok) {
-            return null;
-        }
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
-}
 
 const ROLE_LABELS: Record<AdminManagedUser['role'], string> = {
     super_admin: 'Super Admin',
@@ -155,7 +123,7 @@ export default function AdminUsersPage() {
         setModalOpen(true);
     };
 
-    const handleSaveUser = (e: FormEvent) => {
+    const handleSaveUser = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
@@ -175,7 +143,21 @@ export default function AdminUsersPage() {
 
         if (editingUserId) {
             const targetId = editingUserId;
-            const next = users.map((u) =>
+            const res = await sendAdminJson<{
+                users?: AdminManagedUser[];
+                logs?: AuditLogEntry[];
+            }>(
+                `/admin/pengguna/${encodeURIComponent(targetId)}`,
+                'PUT',
+                payload,
+            );
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal memperbarui data pengurus.');
+                return;
+            }
+
+            const next = res.data?.users ?? users.map((u) =>
                 u.id === targetId
                     ? {
                           ...u,
@@ -185,32 +167,31 @@ export default function AdminUsersPage() {
                     : u,
             );
             setUsers(saveAdminUsers(next));
-            setLogs(
-                appendAuditLog({
-                    actor: currentUser?.name,
-                    role: currentUser?.role_label,
-                    module: 'Pengurus & Audit Log',
-                    action: `Memperbarui akun pengurus ${formName.trim()} (${ROLE_LABELS[formRole]}, ${formStatus}).`,
-                }),
-            );
-            void sendAdminJson<{
-                users?: AdminManagedUser[];
-                logs?: AuditLogEntry[];
-            }>(
-                `/admin/pengguna/${encodeURIComponent(targetId)}`,
-                'PUT',
-                payload,
-            ).then((res) => {
-                if (res?.users) {
-                    setUsers(saveAdminUsers(res.users));
-                }
-                if (res?.logs) {
-                    setLogs(res.logs);
-                }
-            });
+            if (res.data?.logs) {
+                setLogs(res.data.logs);
+            } else {
+                setLogs(
+                    appendAuditLog({
+                        actor: currentUser?.name,
+                        role: currentUser?.role_label,
+                        module: 'Pengurus & Audit Log',
+                        action: `Memperbarui akun pengurus ${formName.trim()} (${ROLE_LABELS[formRole]}, ${formStatus}).`,
+                    }),
+                );
+            }
             toast.success(`Data pengurus ${formName.trim()} diperbarui.`);
         } else {
-            const next: AdminManagedUser[] = [
+            const res = await sendAdminJson<{
+                users?: AdminManagedUser[];
+                logs?: AuditLogEntry[];
+            }>('/admin/pengguna', 'POST', payload);
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal menambahkan pengurus baru.');
+                return;
+            }
+
+            const next: AdminManagedUser[] = res.data?.users ?? [
                 ...users,
                 {
                     id: `usr-${Date.now()}`,
@@ -219,31 +200,24 @@ export default function AdminUsersPage() {
                 },
             ];
             setUsers(saveAdminUsers(next));
-            setLogs(
-                appendAuditLog({
-                    actor: currentUser?.name,
-                    role: currentUser?.role_label,
-                    module: 'Pengurus & Audit Log',
-                    action: `Menambahkan pengurus baru ${formName.trim()} sebagai ${ROLE_LABELS[formRole]}.`,
-                }),
-            );
-            void sendAdminJson<{
-                users?: AdminManagedUser[];
-                logs?: AuditLogEntry[];
-            }>('/admin/pengguna', 'POST', payload).then((res) => {
-                if (res?.users) {
-                    setUsers(saveAdminUsers(res.users));
-                }
-                if (res?.logs) {
-                    setLogs(res.logs);
-                }
-            });
+            if (res.data?.logs) {
+                setLogs(res.data.logs);
+            } else {
+                setLogs(
+                    appendAuditLog({
+                        actor: currentUser?.name,
+                        role: currentUser?.role_label,
+                        module: 'Pengurus & Audit Log',
+                        action: `Menambahkan pengurus baru ${formName.trim()} sebagai ${ROLE_LABELS[formRole]}.`,
+                    }),
+                );
+            }
             toast.success(`Akun pengurus baru ${formName.trim()} ditambahkan.`);
         }
         setModalOpen(false);
     };
 
-    const handleDeleteUser = (u: AdminManagedUser) => {
+    const handleDeleteUser = async (u: AdminManagedUser) => {
         if (isReadOnly) {
             return;
         }
@@ -254,29 +228,31 @@ export default function AdminUsersPage() {
             toast.error('Akun Super Admin utama tidak dapat dihapus.');
             return;
         }
-        const next = users.filter((item) => item.id !== u.id);
-        setUsers(saveAdminUsers(next));
-        setLogs(
-            appendAuditLog({
-                actor: currentUser?.name,
-                role: currentUser?.role_label,
-                module: 'Pengurus & Audit Log',
-                action: `Menghapus akun pengurus ${u.name} (${u.email}).`,
-            }),
-        );
-        void sendAdminJson<{
+
+        const res = await sendAdminJson<{
             users?: AdminManagedUser[];
             logs?: AuditLogEntry[];
-        }>(`/admin/pengguna/${encodeURIComponent(u.id)}`, 'DELETE').then(
-            (res) => {
-                if (res?.users) {
-                    setUsers(saveAdminUsers(res.users));
-                }
-                if (res?.logs) {
-                    setLogs(res.logs);
-                }
-            },
-        );
+        }>(`/admin/pengguna/${encodeURIComponent(u.id)}`, 'DELETE');
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus akun pengurus.');
+            return;
+        }
+
+        const next = res.data?.users ?? users.filter((item) => item.id !== u.id);
+        setUsers(saveAdminUsers(next));
+        if (res.data?.logs) {
+            setLogs(res.data.logs);
+        } else {
+            setLogs(
+                appendAuditLog({
+                    actor: currentUser?.name,
+                    role: currentUser?.role_label,
+                    module: 'Pengurus & Audit Log',
+                    action: `Menghapus akun pengurus ${u.name} (${u.email}).`,
+                }),
+            );
+        }
         toast.success(`Akun ${u.name} telah dihapus.`);
     };
 

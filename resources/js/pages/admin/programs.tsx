@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { sendAdminJson } from '@/lib/admin-api';
 import {
     Dialog,
     DialogContent,
@@ -54,39 +55,6 @@ import type {
 interface AdminProgramsProps extends SharedAdminAuthProps {
     programs?: ProgramDetail[];
     categories?: ProgramCategory[];
-}
-
-function getXsrfToken(): string {
-    if (typeof document === 'undefined') {
-        return '';
-    }
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : '';
-}
-
-async function sendAdminJson<T>(
-    url: string,
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-    payload?: Record<string, unknown>,
-): Promise<T | null> {
-    try {
-        const response = await fetch(url, {
-            method,
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-XSRF-TOKEN': getXsrfToken(),
-            },
-            body: payload ? JSON.stringify(payload) : undefined,
-        });
-        if (!response.ok) {
-            return null;
-        }
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
 }
 
 export default function AdminProgramsPage() {
@@ -244,7 +212,7 @@ export default function AdminProgramsPage() {
         setFormPackages((prev) => prev.filter((p) => p.id !== pkgId));
     };
 
-    const handleSaveProgram = (e: FormEvent) => {
+    const handleSaveProgram = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
@@ -263,35 +231,7 @@ export default function AdminProgramsPage() {
 
         if (editingProgramId) {
             const targetId = editingProgramId;
-            const nextList = programs.map((item) => {
-                if (item.id !== targetId) {
-                    return item;
-                }
-                return {
-                    ...item,
-                    title: formTitle.trim(),
-                    categorySlug: formCategory,
-                    categoryName: cat.name,
-                    akadType: formAkad,
-                    beneficiaryUnit: formUnit.trim(),
-                    targetAmount: targetAmount > 0 ? targetAmount : null,
-                    collectedAmount,
-                    daysRemaining:
-                        !Number.isNaN(days) && days > 0 ? days : null,
-                    status: formStatus,
-                    isUrgent: formIsUrgent,
-                    summary: formSummary.trim() || item.summary,
-                    packages: formPackages,
-                };
-            });
-            setPrograms(saveAdminPrograms(nextList));
-            appendAuditLog({
-                actor: user?.name,
-                role: user?.role_label,
-                module: 'Program & Paket',
-                action: `Memperbarui program "${formTitle.trim()}" (${formPackages.length} paket nominal).`,
-            });
-            void sendAdminJson<{ program?: ProgramDetail }>(
+            const res = await sendAdminJson<{ program?: ProgramDetail }>(
                 `/admin/program/${encodeURIComponent(targetId)}`,
                 'PUT',
                 {
@@ -308,16 +248,42 @@ export default function AdminProgramsPage() {
                     summary: formSummary.trim(),
                     packages: formPackages,
                 },
-            ).then((res) => {
-                if (res?.program) {
-                    setPrograms((prev) =>
-                        saveAdminPrograms(
-                            prev.map((item) =>
-                                item.id === targetId ? res.program! : item,
-                            ),
-                        ),
-                    );
+            );
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal memperbarui program.');
+                return;
+            }
+
+            const nextList = programs.map((item) => {
+                if (item.id !== targetId) {
+                    return item;
                 }
+                return (
+                    res.data?.program ?? {
+                        ...item,
+                        title: formTitle.trim(),
+                        categorySlug: formCategory,
+                        categoryName: cat.name,
+                        akadType: formAkad,
+                        beneficiaryUnit: formUnit.trim(),
+                        targetAmount: targetAmount > 0 ? targetAmount : null,
+                        collectedAmount,
+                        daysRemaining:
+                            !Number.isNaN(days) && days > 0 ? days : null,
+                        status: formStatus,
+                        isUrgent: formIsUrgent,
+                        summary: formSummary.trim() || item.summary,
+                        packages: formPackages,
+                    }
+                );
+            });
+            setPrograms(saveAdminPrograms(nextList));
+            appendAuditLog({
+                actor: user?.name,
+                role: user?.role_label,
+                module: 'Program & Paket',
+                action: `Memperbarui program "${formTitle.trim()}" (${formPackages.length} paket nominal).`,
             });
             toast.success(`Program "${formTitle.trim()}" berhasil diperbarui.`);
         } else {
@@ -371,15 +337,7 @@ export default function AdminProgramsPage() {
                     'Dikelola oleh Badan Wakaf Al-Fikri di bawah Yayasan Wakaf Islam Al-Fikri Riau.',
             };
 
-            const nextList = [newProgram, ...programs];
-            setPrograms(saveAdminPrograms(nextList));
-            appendAuditLog({
-                actor: user?.name,
-                role: user?.role_label,
-                module: 'Program & Paket',
-                action: `Menerbitkan program baru "${newProgram.title}".`,
-            });
-            void sendAdminJson<{ program?: ProgramDetail }>(
+            const res = await sendAdminJson<{ program?: ProgramDetail }>(
                 '/admin/program',
                 'POST',
                 {
@@ -397,31 +355,44 @@ export default function AdminProgramsPage() {
                     status: newProgram.status,
                     packages: newProgram.packages,
                 },
-            ).then((res) => {
-                if (res?.program) {
-                    setPrograms((prev) =>
-                        saveAdminPrograms(
-                            prev.map((item) =>
-                                item.id === tempId ? res.program! : item,
-                            ),
-                        ),
-                    );
-                }
+            );
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal menerbitkan program.');
+                return;
+            }
+
+            const createdProgram = res.data?.program ?? newProgram;
+            const nextList = [createdProgram, ...programs];
+            setPrograms(saveAdminPrograms(nextList));
+            appendAuditLog({
+                actor: user?.name,
+                role: user?.role_label,
+                module: 'Program & Paket',
+                action: `Menerbitkan program baru "${createdProgram.title}".`,
             });
             toast.success(
-                `Program baru "${newProgram.title}" berhasil diterbitkan.`,
+                `Program baru "${createdProgram.title}" berhasil diterbitkan.`,
             );
         }
 
         setProgramModalOpen(false);
     };
 
-    const handleDuplicateProgram = (prog: ProgramDetail) => {
+    const handleDuplicateProgram = async (prog: ProgramDetail) => {
         if (isReadOnly) {
             return;
         }
+        const res = await sendAdminJson<{ program?: ProgramDetail }>(
+            `/admin/program/${encodeURIComponent(prog.id)}/duplicate`,
+            'POST',
+        );
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menduplikasi program.');
+            return;
+        }
         const tempId = `prg-${Date.now()}`;
-        const copy: ProgramDetail = {
+        const copy: ProgramDetail = res.data?.program ?? {
             ...prog,
             id: tempId,
             slug: `${prog.slug}-salinan-${Date.now().toString().slice(-3)}`,
@@ -437,25 +408,19 @@ export default function AdminProgramsPage() {
             module: 'Program & Paket',
             action: `Menduplikasi program "${prog.title}".`,
         });
-        void sendAdminJson<{ program?: ProgramDetail }>(
-            `/admin/program/${encodeURIComponent(prog.id)}/duplicate`,
-            'POST',
-        ).then((res) => {
-            if (res?.program) {
-                setPrograms((prev) =>
-                    saveAdminPrograms(
-                        prev.map((item) =>
-                            item.id === tempId ? res.program! : item,
-                        ),
-                    ),
-                );
-            }
-        });
         toast.success(`Salinan program "${copy.title}" berhasil dibuat.`);
     };
 
-    const handleDeleteProgram = (prog: ProgramDetail) => {
+    const handleDeleteProgram = async (prog: ProgramDetail) => {
         if (isReadOnly) {
+            return;
+        }
+        const res = await sendAdminJson(
+            `/admin/program/${encodeURIComponent(prog.id)}`,
+            'DELETE',
+        );
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus program.');
             return;
         }
         const nextList = programs.filter((item) => item.id !== prog.id);
@@ -466,14 +431,10 @@ export default function AdminProgramsPage() {
             module: 'Program & Paket',
             action: `Menghapus program "${prog.title}".`,
         });
-        void sendAdminJson(
-            `/admin/program/${encodeURIComponent(prog.id)}`,
-            'DELETE',
-        );
         toast.success(`Program "${prog.title}" telah dihapus.`);
     };
 
-    const handleSaveNewsUpdate = (e: FormEvent) => {
+    const handleSaveNewsUpdate = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly || !newsModalProgramId) {
             return;
@@ -488,9 +449,31 @@ export default function AdminProgramsPage() {
         const cleanTitle = newsTitle.trim();
         const cleanSummary = newsSummary.trim();
 
+        const url = targetUpdId
+            ? `/admin/program/${encodeURIComponent(targetProgId)}/updates/${encodeURIComponent(targetUpdId)}`
+            : `/admin/program/${encodeURIComponent(targetProgId)}/updates`;
+        const method = targetUpdId ? 'PUT' : 'POST';
+
+        const res = await sendAdminJson<{ program?: ProgramDetail }>(
+            url,
+            method,
+            {
+                title: cleanTitle,
+                summary: cleanSummary,
+            },
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menyimpan kabar penyaluran.');
+            return;
+        }
+
         const nextList = programs.map((item) => {
             if (item.id !== targetProgId) {
                 return item;
+            }
+            if (res.data?.program) {
+                return res.data.program;
             }
             const nextUpdates = targetUpdId
                 ? item.updates.map((u) =>
@@ -525,60 +508,42 @@ export default function AdminProgramsPage() {
             action: `${targetUpdId ? 'Memperbarui' : 'Menambahkan'} kabar penyaluran "${cleanTitle}".`,
         });
 
-        const url = targetUpdId
-            ? `/admin/program/${encodeURIComponent(targetProgId)}/updates/${encodeURIComponent(targetUpdId)}`
-            : `/admin/program/${encodeURIComponent(targetProgId)}/updates`;
-        const method = targetUpdId ? 'PUT' : 'POST';
-
-        void sendAdminJson<{ program?: ProgramDetail }>(url, method, {
-            title: cleanTitle,
-            summary: cleanSummary,
-        }).then((res) => {
-            if (res?.program) {
-                setPrograms((prev) =>
-                    saveAdminPrograms(
-                        prev.map((item) =>
-                            item.id === targetProgId ? res.program! : item,
-                        ),
-                    ),
-                );
-            }
-        });
-
         setNewsTitle('');
         setNewsSummary('');
         setEditingUpdateId(null);
         toast.success('Kabar penyaluran program berhasil disimpan.');
     };
 
-    const handleDeleteNewsUpdate = (updateId: string) => {
+    const handleDeleteNewsUpdate = async (updateId: string) => {
         if (isReadOnly || !newsModalProgramId) {
             return;
         }
         const targetProgId = newsModalProgramId;
-        const nextList = programs.map((item) =>
-            item.id === targetProgId
-                ? {
-                      ...item,
-                      updates: item.updates.filter((u) => u.id !== updateId),
-                  }
-                : item,
-        );
-        setPrograms(saveAdminPrograms(nextList));
-        void sendAdminJson<{ program?: ProgramDetail }>(
+
+        const res = await sendAdminJson<{ program?: ProgramDetail }>(
             `/admin/program/${encodeURIComponent(targetProgId)}/updates/${encodeURIComponent(updateId)}`,
             'DELETE',
-        ).then((res) => {
-            if (res?.program) {
-                setPrograms((prev) =>
-                    saveAdminPrograms(
-                        prev.map((item) =>
-                            item.id === targetProgId ? res.program! : item,
-                        ),
-                    ),
-                );
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus kabar penyaluran.');
+            return;
+        }
+
+        const nextList = programs.map((item) => {
+            if (item.id !== targetProgId) {
+                return item;
             }
+            if (res.data?.program) {
+                return res.data.program;
+            }
+            return {
+                ...item,
+                updates: item.updates.filter((u) => u.id !== updateId),
+            };
         });
+
+        setPrograms(saveAdminPrograms(nextList));
         toast.success('Kabar penyaluran dihapus.');
     };
 

@@ -28,6 +28,7 @@ import {
     YAxis,
 } from 'recharts';
 import { toast } from 'sonner';
+import { sendAdminJson } from '@/lib/admin-api';
 import {
     Dialog,
     DialogContent,
@@ -81,39 +82,6 @@ interface AdminDashboardProps extends SharedAdminAuthProps {
     disbursements?: DisbursementRecord[];
     receipts?: PublicDonationReceipt[];
     ledger?: TransparencyLedgerSummary;
-}
-
-function getXsrfToken(): string {
-    if (typeof document === 'undefined') {
-        return '';
-    }
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : '';
-}
-
-async function sendAdminJson<T>(
-    url: string,
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-    payload?: Record<string, unknown>,
-): Promise<T | null> {
-    try {
-        const response = await fetch(url, {
-            method,
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-XSRF-TOKEN': getXsrfToken(),
-            },
-            body: payload ? JSON.stringify(payload) : undefined,
-        });
-        if (!response.ok) {
-            return null;
-        }
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
 }
 type DashboardViewState = 'ready' | 'loading' | 'empty' | 'error';
 type ChartPeriod = '30d' | '12m';
@@ -273,42 +241,54 @@ export default function AdminDashboardPage() {
         [receipts, txPage],
     );
 
-    const handleApproveDonation = (publicCode: string, invoiceNo: string) => {
+    const handleApproveDonation = async (
+        publicCode: string,
+        invoiceNo: string,
+    ) => {
         if (isReadOnly) {
             toast.error('Akun Auditor hanya memiliki akses baca (read-only).');
             return;
         }
-        updateMockDonationStatus(publicCode, 'paid');
-        setReceipts((prev) =>
-            prev.map((item) =>
-                item.publicCode === publicCode
-                    ? {
-                          ...item,
-                          status: 'paid',
-                          paidAtIso: new Date().toISOString(),
-                      }
-                    : item,
-            ),
+
+        const res = await sendAdminJson<{ receipt?: PublicDonationReceipt }>(
+            `/admin/donasi/${encodeURIComponent(publicCode)}/status`,
+            'PATCH',
+            { status: 'paid' },
         );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal memverifikasi transaksi.');
+            return;
+        }
+
+        updateMockDonationStatus(publicCode, 'paid');
+        if (res.data?.receipt) {
+            setReceipts((prev) =>
+                prev.map((item) =>
+                    item.publicCode === publicCode ? res.data!.receipt! : item,
+                ),
+            );
+        } else {
+            setReceipts((prev) =>
+                prev.map((item) =>
+                    item.publicCode === publicCode
+                        ? {
+                              ...item,
+                              status: 'paid',
+                              paidAtIso: new Date().toISOString(),
+                          }
+                        : item,
+                ),
+            );
+        }
+
         appendAuditLog({
             actor: user?.name,
             role: user?.role_label,
             module: 'Ringkasan & Laporan',
             action: `Memverifikasi lunas transaksi ${invoiceNo} langsung dari Dashboard.`,
         });
-        void sendAdminJson<{ receipt?: PublicDonationReceipt }>(
-            `/admin/donasi/${encodeURIComponent(publicCode)}/status`,
-            'PATCH',
-            { status: 'paid' },
-        ).then((res) => {
-            if (res?.receipt) {
-                setReceipts((prev) =>
-                    prev.map((item) =>
-                        item.publicCode === publicCode ? res.receipt! : item,
-                    ),
-                );
-            }
-        });
+
         toast.success(
             `Transaksi ${invoiceNo} berhasil diverifikasi menjadi Lunas.`,
         );
@@ -323,7 +303,7 @@ export default function AdminDashboardPage() {
         setEditStatus(item.status);
     };
 
-    const handleSaveReceiptEdit = (e: FormEvent) => {
+    const handleSaveReceiptEdit = async (e: FormEvent) => {
         e.preventDefault();
         if (!editingReceipt || isReadOnly) {
             return;
@@ -337,35 +317,7 @@ export default function AdminDashboardPage() {
         const cleanDonor = editDonorName.trim() || 'Hamba Allah';
         const cleanBehalf = editOnBehalfOf.trim() || undefined;
 
-        updateMockDonationDetails(targetCode, {
-            donorDisplayName: cleanDonor,
-            onBehalfOf: cleanBehalf,
-            baseAmount: parsedAmount,
-            akadType: editAkadType,
-            status: editStatus,
-        });
-        setReceipts((prev) =>
-            prev.map((item) =>
-                item.publicCode === targetCode
-                    ? {
-                          ...item,
-                          donorDisplayName: cleanDonor,
-                          onBehalfOf: cleanBehalf,
-                          baseAmount: parsedAmount,
-                          totalAmount: parsedAmount,
-                          akadType: editAkadType,
-                          status: editStatus,
-                      }
-                    : item,
-            ),
-        );
-        appendAuditLog({
-            actor: user?.name,
-            role: user?.role_label,
-            module: 'Ringkasan & Laporan',
-            action: `Memperbarui data transaksi ${editingReceipt.invoiceNo} (${cleanDonor}, ${formatRupiah(parsedAmount)}).`,
-        });
-        void sendAdminJson<{ receipt?: PublicDonationReceipt }>(
+        const res = await sendAdminJson<{ receipt?: PublicDonationReceipt }>(
             `/admin/donasi/${encodeURIComponent(targetCode)}`,
             'PUT',
             {
@@ -375,25 +327,74 @@ export default function AdminDashboardPage() {
                 akad_type: editAkadType,
                 status: editStatus,
             },
-        ).then((res) => {
-            if (res?.receipt) {
-                setReceipts((prev) =>
-                    prev.map((item) =>
-                        item.publicCode === targetCode ? res.receipt! : item,
-                    ),
-                );
-            }
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal memperbarui transaksi.');
+            return;
+        }
+
+        updateMockDonationDetails(targetCode, {
+            donorDisplayName: cleanDonor,
+            onBehalfOf: cleanBehalf,
+            baseAmount: parsedAmount,
+            akadType: editAkadType,
+            status: editStatus,
         });
+
+        if (res.data?.receipt) {
+            setReceipts((prev) =>
+                prev.map((item) =>
+                    item.publicCode === targetCode ? res.data!.receipt! : item,
+                ),
+            );
+        } else {
+            setReceipts((prev) =>
+                prev.map((item) =>
+                    item.publicCode === targetCode
+                        ? {
+                              ...item,
+                              donorDisplayName: cleanDonor,
+                              onBehalfOf: cleanBehalf,
+                              baseAmount: parsedAmount,
+                              totalAmount: parsedAmount,
+                              akadType: editAkadType,
+                              status: editStatus,
+                          }
+                        : item,
+                ),
+            );
+        }
+
+        appendAuditLog({
+            actor: user?.name,
+            role: user?.role_label,
+            module: 'Ringkasan & Laporan',
+            action: `Memperbarui data transaksi ${editingReceipt.invoiceNo} (${cleanDonor}, ${formatRupiah(parsedAmount)}).`,
+        });
+
+        const savedInvoiceNo = editingReceipt.invoiceNo;
         setEditingReceipt(null);
         toast.success(
-            `Perubahan transaksi ${editingReceipt.invoiceNo} berhasil disimpan.`,
+            `Perubahan transaksi ${savedInvoiceNo} berhasil disimpan.`,
         );
     };
 
-    const handleDeleteReceipt = (item: PublicDonationReceipt) => {
+    const handleDeleteReceipt = async (item: PublicDonationReceipt) => {
         if (isReadOnly) {
             return;
         }
+
+        const res = await sendAdminJson(
+            `/admin/donasi/${encodeURIComponent(item.publicCode)}`,
+            'DELETE',
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus transaksi.');
+            return;
+        }
+
         deleteMockDonation(item.publicCode);
         setReceipts((prev) =>
             prev.filter((r) => r.publicCode !== item.publicCode),
@@ -404,10 +405,6 @@ export default function AdminDashboardPage() {
             module: 'Ringkasan & Laporan',
             action: `Menghapus entri transaksi ${item.invoiceNo}.`,
         });
-        void sendAdminJson(
-            `/admin/donasi/${encodeURIComponent(item.publicCode)}`,
-            'DELETE',
-        );
         toast.success(`Transaksi ${item.invoiceNo} dihapus dari daftar.`);
     };
 

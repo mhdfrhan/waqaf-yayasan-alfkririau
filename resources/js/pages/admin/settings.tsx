@@ -2,6 +2,7 @@ import { Head, usePage } from '@inertiajs/react';
 import { PencilIcon, PlusCircleIcon, SaveIcon, Trash2Icon } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { toast } from 'sonner';
+import { sendAdminJson } from '@/lib/admin-api';
 import { SearchableSelect } from '@/components/ui/searchable-select';
 import { FOUNDATION_IDENTITY } from '@/data/mock-waqaf';
 import type { SharedAdminAuthProps } from '@/layouts/admin-layout';
@@ -12,39 +13,6 @@ import {
     saveOfficialBanks,
 } from '@/lib/admin-storage';
 import { cn } from '@/lib/utils';
-
-function getXsrfToken(): string {
-    if (typeof document === 'undefined') {
-        return '';
-    }
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : '';
-}
-
-async function sendAdminJson<T>(
-    url: string,
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-    payload?: Record<string, unknown>,
-): Promise<T | null> {
-    try {
-        const response = await fetch(url, {
-            method,
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                'X-XSRF-TOKEN': getXsrfToken(),
-            },
-            body: payload ? JSON.stringify(payload) : undefined,
-        });
-        if (!response.ok) {
-            return null;
-        }
-        return (await response.json()) as T;
-    } catch {
-        return null;
-    }
-}
 
 export default function AdminSettingsPage() {
     const page = usePage<SharedAdminAuthProps>();
@@ -107,18 +75,13 @@ export default function AdminSettingsPage() {
     const [fundDesignation, setFundDesignation] =
         useState<OfficialBankAccount['fundDesignation']>('Wakaf');
 
-    const handleSaveSettings = (e: FormEvent) => {
+    const handleSaveSettings = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
         }
-        appendAuditLog({
-            actor: user?.name,
-            role: user?.role_label,
-            module: 'Pengaturan Lembaga',
-            action: 'Memperbarui konfigurasi identitas resmi yayasan, pejabat sertifikat, dan template notifikasi.',
-        });
-        void sendAdminJson('/admin/pengaturan', 'PUT', {
+
+        const res = await sendAdminJson('/admin/pengaturan', 'PUT', {
             foundationName,
             waqafBodyName,
             kemendikdasmenNo,
@@ -130,12 +93,25 @@ export default function AdminSettingsPage() {
             signerName,
             waTemplate,
         });
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menyimpan pengaturan lembaga.');
+            return;
+        }
+
+        appendAuditLog({
+            actor: user?.name,
+            role: user?.role_label,
+            module: 'Pengaturan Lembaga',
+            action: 'Memperbarui konfigurasi identitas resmi yayasan, pejabat sertifikat, dan template notifikasi.',
+        });
+
         toast.success(
             'Pengaturan identitas lembaga dan parameter wakaf berhasil disimpan.',
         );
     };
 
-    const handleSaveBank = (e: FormEvent) => {
+    const handleSaveBank = async (e: FormEvent) => {
         e.preventDefault();
         if (isReadOnly) {
             return;
@@ -152,7 +128,18 @@ export default function AdminSettingsPage() {
         };
         if (editingBankId) {
             const targetId = editingBankId;
-            const next = banks.map((b) =>
+            const res = await sendAdminJson<{ banks?: OfficialBankAccount[] }>(
+                `/admin/pengaturan/banks/${encodeURIComponent(targetId)}`,
+                'PUT',
+                payload,
+            );
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal memperbarui rekening bank.');
+                return;
+            }
+
+            const next = res.data?.banks ?? banks.map((b) =>
                 b.id === targetId
                     ? {
                           ...b,
@@ -161,19 +148,21 @@ export default function AdminSettingsPage() {
                     : b,
             );
             setBanks(saveOfficialBanks(next));
-            void sendAdminJson<{ banks?: OfficialBankAccount[] }>(
-                `/admin/pengaturan/banks/${encodeURIComponent(targetId)}`,
-                'PUT',
-                payload,
-            ).then((res) => {
-                if (res?.banks) {
-                    setBanks(saveOfficialBanks(res.banks));
-                }
-            });
             setEditingBankId(null);
             toast.success('Rekening bank resmi berhasil diperbarui.');
         } else {
-            const next: OfficialBankAccount[] = [
+            const res = await sendAdminJson<{ banks?: OfficialBankAccount[] }>(
+                '/admin/pengaturan/banks',
+                'POST',
+                payload,
+            );
+
+            if (!res.ok) {
+                toast.error(res.message ?? 'Gagal menambahkan rekening bank.');
+                return;
+            }
+
+            const next: OfficialBankAccount[] = res.data?.banks ?? [
                 ...banks,
                 {
                     id: `bnk-${Date.now()}`,
@@ -182,34 +171,27 @@ export default function AdminSettingsPage() {
                 },
             ];
             setBanks(saveOfficialBanks(next));
-            void sendAdminJson<{ banks?: OfficialBankAccount[] }>(
-                '/admin/pengaturan/banks',
-                'POST',
-                payload,
-            ).then((res) => {
-                if (res?.banks) {
-                    setBanks(saveOfficialBanks(res.banks));
-                }
-            });
             toast.success('Rekening bank resmi baru berhasil ditambahkan.');
         }
         setAccountNumber('');
     };
 
-    const handleDeleteBank = (id: string) => {
+    const handleDeleteBank = async (id: string) => {
         if (isReadOnly) {
             return;
         }
-        const next = banks.filter((b) => b.id !== id);
-        setBanks(saveOfficialBanks(next));
-        void sendAdminJson<{ banks?: OfficialBankAccount[] }>(
+        const res = await sendAdminJson<{ banks?: OfficialBankAccount[] }>(
             `/admin/pengaturan/banks/${encodeURIComponent(id)}`,
             'DELETE',
-        ).then((res) => {
-            if (res?.banks) {
-                setBanks(saveOfficialBanks(res.banks));
-            }
-        });
+        );
+
+        if (!res.ok) {
+            toast.error(res.message ?? 'Gagal menghapus rekening bank.');
+            return;
+        }
+
+        const next = res.data?.banks ?? banks.filter((b) => b.id !== id);
+        setBanks(saveOfficialBanks(next));
         toast.success('Rekening bank resmi dihapus.');
     };
 
